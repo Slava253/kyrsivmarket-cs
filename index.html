@@ -1,637 +1,462 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no">
-    <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <title>Моя Карта | Скидочная карта</title>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Диктофон OGG с мониторингом</title>
     <style>
         * {
-            margin: 0;
-            padding: 0;
             box-sizing: border-box;
+            margin: 0;
         }
-
         body {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            font-family: 'Segoe UI', 'Roboto', system-ui, -apple-system, sans-serif;
+            font-family: system-ui, -apple-system, sans-serif;
+            background: #1a1a2e;
             min-height: 100vh;
-            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 16px;
         }
-
-        .container {
-            max-width: 500px;
-            margin: 0 auto;
-        }
-
         .card {
-            background: white;
-            border-radius: 32px;
-            padding: 24px;
-            margin-bottom: 20px;
-            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
-            position: relative;
-            overflow: hidden;
-        }
-
-        .card::before {
-            content: '';
-            position: absolute;
-            top: -50%;
-            right: -50%;
-            width: 200%;
-            height: 200%;
-            background: linear-gradient(45deg, transparent, rgba(255,255,255,0.1), transparent);
-            transform: rotate(45deg);
-            animation: shimmer 3s infinite;
-        }
-
-        @keyframes shimmer {
-            0% { transform: translateX(-100%) rotate(45deg); }
-            100% { transform: translateX(100%) rotate(45deg); }
-        }
-
-        .card-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 20px;
-        }
-
-        .card-header h2 {
-            color: #333;
-            font-size: 1.5rem;
-        }
-
-        .card-icon {
-            font-size: 2rem;
-        }
-
-        .barcode-section {
-            background: #f5f5f5;
-            padding: 20px;
-            border-radius: 20px;
+            background: #16213e;
+            padding: 2rem 2rem 2.5rem;
+            border-radius: 40px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
+            max-width: 480px;
+            width: 100%;
             text-align: center;
-            margin: 20px 0;
-            cursor: pointer;
-            transition: transform 0.2s;
+            color: #eee;
         }
-
-        .barcode-section:active {
-            transform: scale(0.98);
-        }
-
-        .barcode {
-            font-family: 'Courier New', monospace;
+        h1 {
             font-size: 1.8rem;
-            letter-spacing: 4px;
-            font-weight: bold;
-            color: #333;
-            background: white;
-            padding: 12px;
-            border-radius: 12px;
-            display: inline-block;
-            word-break: break-all;
-        }
-
-        .barcode-label {
-            font-size: 0.8rem;
-            color: #666;
-            margin-top: 8px;
-        }
-
-        .balance-card {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-            border-radius: 24px;
-            padding: 20px;
-            margin-bottom: 20px;
-            text-align: center;
-        }
-
-        .balance-amount {
-            font-size: 3rem;
-            font-weight: bold;
-            margin: 10px 0;
-        }
-
-        .balance-label {
-            font-size: 0.9rem;
-            opacity: 0.9;
-        }
-
-        .history-section {
-            background: white;
-            border-radius: 28px;
-            padding: 20px;
-            margin-bottom: 20px;
-        }
-
-        .section-title {
-            font-size: 1.2rem;
-            font-weight: bold;
-            color: #333;
-            margin-bottom: 15px;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-
-        .history-list {
-            max-height: 400px;
-            overflow-y: auto;
-        }
-
-        .history-item {
-            background: #f8f9fa;
-            border-radius: 16px;
-            padding: 12px;
-            margin-bottom: 10px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .history-date {
-            font-size: 0.8rem;
-            color: #666;
-        }
-
-        .history-amount {
-            font-weight: bold;
-            color: #28a745;
-        }
-
-        .history-points {
-            font-size: 0.8rem;
-            color: #ffc107;
-        }
-
-        .empty-history {
-            text-align: center;
-            padding: 40px;
-            color: #999;
-        }
-
-        .auth-section {
-            background: white;
-            border-radius: 28px;
-            padding: 24px;
-        }
-
-        .input-group {
-            margin-bottom: 16px;
-        }
-
-        .input-group label {
-            display: block;
-            margin-bottom: 8px;
-            color: #333;
             font-weight: 500;
+            letter-spacing: 1px;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
         }
-
-        .input-group input {
-            width: 100%;
-            padding: 14px;
-            border: 2px solid #e0e0e0;
-            border-radius: 24px;
+        h1 small {
+            font-size: 0.9rem;
+            background: #0f3460;
+            padding: 4px 12px;
+            border-radius: 40px;
+            font-weight: 400;
+            color: #a8d8ea;
+        }
+        .status {
+            background: #0f3460;
+            padding: 10px 16px;
+            border-radius: 60px;
+            margin: 20px 0 18px;
             font-size: 1rem;
-            transition: border-color 0.2s;
-        }
-
-        .input-group input:focus {
-            outline: none;
-            border-color: #667eea;
-        }
-
-        .btn {
-            width: 100%;
-            padding: 14px;
-            border: none;
-            border-radius: 28px;
-            font-size: 1rem;
-            font-weight: bold;
-            cursor: pointer;
-            transition: transform 0.1s, opacity 0.2s;
-        }
-
-        .btn:active {
-            transform: scale(0.98);
-        }
-
-        .btn-primary {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-        }
-
-        .btn-secondary {
-            background: #f0f0f0;
-            color: #333;
-            margin-top: 10px;
-        }
-
-        .logout-btn {
-            background: #dc3545;
-            color: white;
-            margin-top: 10px;
-        }
-
-        .user-info {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 15px;
-            flex-wrap: wrap;
             gap: 10px;
+            flex-wrap: wrap;
         }
-
-        .user-name {
+        .status span {
+            opacity: 0.8;
+        }
+        .timer {
+            font-feature-settings: "tnum";
+            font-variant-numeric: tabular-nums;
+            background: #1a1a2e;
+            padding: 4px 14px;
+            border-radius: 40px;
             font-size: 1.2rem;
-            font-weight: bold;
+            font-weight: 600;
+            letter-spacing: 1px;
+            color: #4fc3f7;
         }
-
-        .toast {
-            position: fixed;
-            bottom: 20px;
-            left: 20px;
-            right: 20px;
-            background: rgba(0,0,0,0.8);
+        .btn-group {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 14px;
+            margin: 20px 0 10px;
+        }
+        button {
+            background: #0f3460;
+            border: none;
             color: white;
-            padding: 12px;
-            border-radius: 50px;
-            text-align: center;
-            z-index: 1000;
-            animation: fadeInUp 0.3s ease;
+            padding: 14px 28px;
+            border-radius: 60px;
+            font-size: 1.1rem;
+            font-weight: 500;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            transition: 0.2s;
+            box-shadow: 0 4px 0 #0a1a2e;
+            flex: 1 1 auto;
+            min-width: 130px;
+            justify-content: center;
         }
-
-        .loading {
-            text-align: center;
-            padding: 20px;
-            color: white;
+        button:active {
+            transform: translateY(2px);
+            box-shadow: 0 2px 0 #0a1a2e;
         }
-
-        @keyframes fadeInUp {
-            from {
-                opacity: 0;
-                transform: translateY(20px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
+        button:disabled {
+            opacity: 0.4;
+            transform: translateY(0);
+            box-shadow: 0 4px 0 #0a1a2e;
+            pointer-events: none;
         }
-
-        .hidden {
-            display: none;
+        .record-btn {
+            background: #e94560;
+            box-shadow: 0 4px 0 #a02040;
+        }
+        .record-btn.recording {
+            background: #c62840;
+            animation: pulse 1s infinite;
+        }
+        .save-btn {
+            background: #2e7d32;
+            box-shadow: 0 4px 0 #1b4a1f;
+        }
+        .save-btn:disabled {
+            opacity: 0.3;
+        }
+        @keyframes pulse {
+            0% { opacity: 1; }
+            50% { opacity: 0.6; }
+            100% { opacity: 1; }
+        }
+        .file-info {
+            margin: 22px 0 10px;
+            background: #0a1a2e;
+            padding: 12px 16px;
+            border-radius: 30px;
+            font-size: 0.9rem;
+            word-break: break-all;
+            color: #b0c4de;
+            border: 1px solid #1f3a5f;
+        }
+        .file-info strong {
+            color: #81d4fa;
+        }
+        .footer {
+            margin-top: 18px;
+            font-size: 0.8rem;
+            opacity: 0.5;
+        }
+        .error {
+            color: #ff8a80;
+            background: #3e1a1a;
+            padding: 6px 12px;
+            border-radius: 40px;
+            margin-top: 12px;
+            display: inline-block;
+        }
+        .monitor-badge {
+            background: #0a1a2e;
+            padding: 6px 14px;
+            border-radius: 30px;
+            font-size: 0.8rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            margin-top: 8px;
+            color: #81d4fa;
         }
     </style>
 </head>
 <body>
-    <div class="container">
-        <div id="loading" class="loading">
-            <div>⏳ Загрузка...</div>
-        </div>
 
-        <div id="authSection" class="auth-section hidden">
-            <h2 style="text-align: center; margin-bottom: 20px;">💳 Моя Карта</h2>
-            <div class="input-group">
-                <label>👤 Ваше имя</label>
-                <input type="text" id="userName" placeholder="Иван Петров">
-            </div>
-            <div class="input-group">
-                <label>📱 Телефон</label>
-                <input type="tel" id="userPhone" placeholder="+7 900 123-45-67">
-            </div>
-            <button class="btn btn-primary" id="registerBtn">🎫 Получить карту</button>
-            <button class="btn btn-secondary" id="loginBtn">🔑 У меня уже есть карта</button>
-        </div>
+<div class="card">
+    <h1>
+        🎙️ Диктофон
+        <small>OGG</small>
+    </h1>
 
-        <div id="userSection" class="hidden">
-            <div class="card">
-                <div class="card-header">
-                    <h2>💳 Моя Карта</h2>
-                    <div class="card-icon">🎫</div>
-                </div>
-                <div class="user-info">
-                    <span class="user-name" id="displayName"></span>
-                    <span id="displayPhone"></span>
-                </div>
-                <div class="barcode-section" id="barcodeSection">
-                    <div class="barcode" id="barcodeDisplay"></div>
-                    <div class="barcode-label">Нажмите, чтобы увеличить / показать кассиру</div>
-                </div>
-            </div>
-
-            <div class="balance-card">
-                <div class="balance-label">🎯 Мои бонусы</div>
-                <div class="balance-amount" id="balanceAmount">0</div>
-                <div class="balance-label">10 баллов = 1 ₽ скидки</div>
-            </div>
-
-            <div class="history-section">
-                <div class="section-title">
-                    📜 История покупок
-                </div>
-                <div id="historyList" class="history-list">
-                    <div class="empty-history">Покупок пока нет</div>
-                </div>
-            </div>
-
-            <button class="btn logout-btn" id="logoutBtn">🚪 Выйти</button>
-        </div>
+    <div class="status">
+        <span id="statusText">⏸️ Готов</span>
+        <span class="timer" id="timerDisplay">00:00</span>
     </div>
 
-    <script type="module">
-        const firebaseConfig = {
-            apiKey: "AIzaSyBe8_SP2dKV4kbd0D2IxIRjRxRVw_84V1A",
-            authDomain: "cassa-1b4f0.firebaseapp.com",
-            projectId: "cassa-1b4f0",
-            storageBucket: "cassa-1b4f0.firebasestorage.app",
-            messagingSenderId: "415410879122",
-            appId: "1:415410879122:web:aa1653e8fd20d318d9044b",
-            measurementId: "G-CN8X1GYW71"
-        };
+    <div class="btn-group">
+        <button id="recordBtn" class="record-btn">🔴 Запись</button>
+        <button id="saveBtn" class="save-btn" disabled>💾 Сохранить</button>
+    </div>
 
-        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
-        import { getFirestore, doc, setDoc, getDoc, collection, query, where, orderBy, getDocs, Timestamp, increment } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
-        
-        const app = initializeApp(firebaseConfig);
-        const db = getFirestore(app);
+    <div class="monitor-badge" id="monitorBadge">🔊 Мониторинг: <span id="monitorStatus">выкл</span></div>
 
-        let currentUser = null;
-        let currentUserId = null;
+    <div class="file-info" id="fileInfo">
+        <strong>Файл:</strong> <span id="fileName">—</span><br />
+        <span id="fileSize"></span>
+    </div>
 
-        function generateBarcode() {
-            return '29' + Math.floor(Math.random() * 10000000000).toString().padStart(10, '0');
+    <div id="errorMsg" class="error" style="display: none;"></div>
+    <div class="footer">ogg / opus · слышите себя в наушниках</div>
+</div>
+
+<script>
+    (function() {
+        // ---- DOM ----
+        const recordBtn = document.getElementById('recordBtn');
+        const saveBtn = document.getElementById('saveBtn');
+        const statusText = document.getElementById('statusText');
+        const timerDisplay = document.getElementById('timerDisplay');
+        const fileNameSpan = document.getElementById('fileName');
+        const fileSizeSpan = document.getElementById('fileSize');
+        const errorMsg = document.getElementById('errorMsg');
+        const monitorStatus = document.getElementById('monitorStatus');
+
+        // ---- State ----
+        let mediaRecorder = null;
+        let audioChunks = [];
+        let isRecording = false;
+        let timerInterval = null;
+        let seconds = 0;
+        let recordedBlob = null;
+        let recordedFileName = '';
+
+        // Аудио-контекст и узлы для мониторинга
+        let audioContext = null;
+        let sourceNode = null;
+        let gainNode = null;
+        let destinationNode = null;
+        let mediaStream = null;
+
+        // ---- Конфиг ----
+        const MIME_TYPE = 'audio/ogg; codecs=opus';
+        const FILE_EXT = '.ogg';
+
+        // ---- Вспомогательные функции ----
+        function formatTime(sec) {
+            const m = String(Math.floor(sec / 60)).padStart(2, '0');
+            const s = String(sec % 60).padStart(2, '0');
+            return `${m}:${s}`;
         }
 
-        function showToast(message, isError = false) {
-            const toast = document.createElement('div');
-            toast.className = 'toast';
-            toast.textContent = message;
-            toast.style.background = isError ? 'rgba(220, 53, 69, 0.9)' : 'rgba(0,0,0,0.8)';
-            document.body.appendChild(toast);
-            setTimeout(() => toast.remove(), 3000);
+        function showError(msg) {
+            errorMsg.textContent = msg;
+            errorMsg.style.display = 'block';
+            setTimeout(() => { errorMsg.style.display = 'none'; }, 5000);
         }
 
-        async function registerUser(name, phone) {
-            if (!name || !phone) {
-                showToast('Заполните все поля!', true);
-                return false;
-            }
-
-            const barcode = generateBarcode();
-            const userId = barcode;
-            
-            const userData = {
-                name: name.trim(),
-                phone: phone.trim(),
-                barcode: barcode,
-                balance: 100,
-                createdAt: Timestamp.now(),
-                totalSpent: 0,
-                registeredAt: new Date().toISOString()
-            };
-
-            try {
-                console.log('Создаем пользователя:', userId, userData);
-                
-                // Создаем документ пользователя
-                await setDoc(doc(db, "users", userId), userData);
-                console.log('Пользователь создан');
-                
-                // Создаем индекс по телефону
-                const phoneKey = phone.replace(/\D/g, '');
-                await setDoc(doc(db, "users_by_phone", phoneKey), {
-                    userId: userId,
-                    barcode: barcode,
-                    name: name.trim(),
-                    phone: phoneKey
-                });
-                console.log('Индекс по телефону создан');
-                
-                currentUser = userData;
-                currentUserId = userId;
-                
-                // Сохраняем в localStorage
-                localStorage.setItem('userId', userId);
-                localStorage.setItem('userBarcode', barcode);
-                localStorage.setItem('userName', name);
-                
-                showToast('✅ Карта успешно создана! Вам начислено 100 бонусов');
-                return true;
-            } catch (error) {
-                console.error('Ошибка регистрации:', error);
-                showToast('Ошибка регистрации: ' + error.message, true);
-                return false;
-            }
+        function resetUI() {
+            clearInterval(timerInterval);
+            timerInterval = null;
+            seconds = 0;
+            timerDisplay.textContent = '00:00';
+            recordBtn.textContent = '🔴 Запись';
+            recordBtn.classList.remove('recording');
+            statusText.textContent = '⏸️ Готов';
+            monitorStatus.textContent = 'выкл';
         }
 
-        async function loginByPhone(phone) {
-            const cleanPhone = phone.replace(/\D/g, '');
-            if (!cleanPhone) {
-                showToast('Введите номер телефона!', true);
-                return false;
-            }
-            
-            try {
-                console.log('Поиск по телефону:', cleanPhone);
-                const phoneDoc = await getDoc(doc(db, "users_by_phone", cleanPhone));
-                
-                if (!phoneDoc.exists()) {
-                    showToast('Пользователь с таким номером не найден!', true);
-                    return false;
-                }
-                
-                const userId = phoneDoc.data().userId;
-                console.log('Найден userId:', userId);
-                
-                const userDoc = await getDoc(doc(db, "users", userId));
-                if (!userDoc.exists()) {
-                    showToast('Пользователь не найден!', true);
-                    return false;
-                }
-                
-                currentUser = userDoc.data();
-                currentUserId = userId;
-                
-                localStorage.setItem('userId', userId);
-                localStorage.setItem('userBarcode', currentUser.barcode);
-                localStorage.setItem('userName', currentUser.name);
-                
-                showToast('✅ Добро пожаловать, ' + currentUser.name + '!');
-                return true;
-            } catch (error) {
-                console.error('Ошибка входа:', error);
-                showToast('Ошибка входа: ' + error.message, true);
-                return false;
-            }
-        }
-
-        async function loadHistory() {
-            if (!currentUserId) return;
-            
-            const historyContainer = document.getElementById('historyList');
-            historyContainer.innerHTML = '<div class="empty-history">Загрузка...</div>';
-            
-            try {
-                const q = query(
-                    collection(db, "purchases"),
-                    where("userId", "==", currentUserId),
-                    orderBy("date", "desc")
-                );
-                const querySnapshot = await getDocs(q);
-                
-                if (querySnapshot.empty) {
-                    historyContainer.innerHTML = '<div class="empty-history">📭 Покупок пока нет</div>';
-                    return;
-                }
-                
-                historyContainer.innerHTML = '';
-                querySnapshot.forEach((doc) => {
-                    const purchase = doc.data();
-                    const date = purchase.date?.toDate() || new Date(purchase.createdAt) || new Date();
-                    const div = document.createElement('div');
-                    div.className = 'history-item';
-                    div.innerHTML = `
-                        <div>
-                            <div class="history-date">${date.toLocaleDateString('ru-RU')} ${date.toLocaleTimeString('ru-RU', {hour:'2-digit', minute:'2-digit'})}</div>
-                            <div class="history-points">+${purchase.pointsEarned || 0} баллов</div>
-                            ${purchase.pointsUsed ? `<div class="history-points" style="color:#dc3545;">-${purchase.pointsUsed} баллов</div>` : ''}
-                        </div>
-                        <div class="history-amount">${purchase.amount?.toFixed(2) || 0} ₽</div>
-                    `;
-                    historyContainer.appendChild(div);
-                });
-            } catch (error) {
-                console.error('Ошибка загрузки истории:', error);
-                historyContainer.innerHTML = '<div class="empty-history">❌ Ошибка загрузки</div>';
-            }
-        }
-
-        function updateUI() {
-            const loadingDiv = document.getElementById('loading');
-            const authSection = document.getElementById('authSection');
-            const userSection = document.getElementById('userSection');
-            
-            if (currentUser) {
-                console.log('Обновление UI с пользователем:', currentUser);
-                document.getElementById('displayName').textContent = currentUser.name;
-                document.getElementById('displayPhone').textContent = currentUser.phone;
-                document.getElementById('barcodeDisplay').textContent = currentUser.barcode;
-                document.getElementById('balanceAmount').textContent = currentUser.balance || 0;
-                
-                loadingDiv.classList.add('hidden');
-                authSection.classList.add('hidden');
-                userSection.classList.remove('hidden');
-                
-                loadHistory();
+        function updateFileInfo(blob, name) {
+            if (blob && name) {
+                fileNameSpan.textContent = name;
+                fileSizeSpan.textContent = `📦 ${(blob.size / 1024).toFixed(1)} KB`;
+                saveBtn.disabled = false;
             } else {
-                loadingDiv.classList.add('hidden');
-                authSection.classList.remove('hidden');
-                userSection.classList.add('hidden');
+                fileNameSpan.textContent = '—';
+                fileSizeSpan.textContent = '';
+                saveBtn.disabled = true;
             }
         }
 
-        function logout() {
-            currentUser = null;
-            currentUserId = null;
-            localStorage.removeItem('userId');
-            localStorage.removeItem('userBarcode');
-            localStorage.removeItem('userName');
-            updateUI();
-            showToast('👋 Вы вышли из системы');
-        }
-
-        function showBarcodeLarge() {
-            if (!currentUser) return;
-            alert(`Ваш штрихкод для сканирования:\n\n${currentUser.barcode}\n\nПокажите этот код кассиру`);
-        }
-
-        async function checkSavedSession() {
-            const savedUserId = localStorage.getItem('userId');
-            if (savedUserId) {
+        // ---- Остановка мониторинга ----
+        function stopMonitoring() {
+            if (audioContext && audioContext.state !== 'closed') {
                 try {
-                    console.log('Проверка сохраненной сессии:', savedUserId);
-                    const userDoc = await getDoc(doc(db, "users", savedUserId));
-                    if (userDoc.exists()) {
-                        currentUser = userDoc.data();
-                        currentUserId = savedUserId;
-                        console.log('Сессия восстановлена:', currentUser.name);
-                        updateUI();
-                    } else {
-                        console.log('Пользователь не найден, очищаем localStorage');
-                        localStorage.removeItem('userId');
-                        localStorage.removeItem('userBarcode');
-                        localStorage.removeItem('userName');
-                        updateUI();
-                    }
-                } catch (error) {
-                    console.error('Ошибка восстановления сессии:', error);
-                    updateUI();
+                    audioContext.close();
+                } catch (e) {}
+            }
+            audioContext = null;
+            sourceNode = null;
+            gainNode = null;
+            destinationNode = null;
+            monitorStatus.textContent = 'выкл';
+        }
+
+        // ---- Настройка мониторинга (петля: микрофон → динамики) ----
+        function setupMonitoring(stream) {
+            try {
+                // Создаём контекст
+                audioContext = new (window.AudioContext || window.webkitAudioContext)();
+
+                // Создаём источник из микрофона
+                sourceNode = audioContext.createMediaStreamSource(stream);
+
+                // Узел усиления (опционально, можно регулировать громкость)
+                gainNode = audioContext.createGain();
+                gainNode.gain.value = 0.8; // чуть тише, чтобы не было свиста
+
+                // Назначаем выход — динамики (destination)
+                sourceNode.connect(gainNode);
+                gainNode.connect(audioContext.destination);
+
+                monitorStatus.textContent = 'вкл';
+                return true;
+            } catch (err) {
+                console.warn('Не удалось настроить мониторинг:', err);
+                monitorStatus.textContent = 'ошибка';
+                return false;
+            }
+        }
+
+        // ---- Завершение записи ----
+        function finishRecording() {
+            if (mediaRecorder && mediaRecorder.state === 'recording') {
+                mediaRecorder.stop();
+            }
+        }
+
+        // ---- Запуск записи с мониторингом ----
+        async function startRecording() {
+            try {
+                // Запрашиваем микрофон
+                mediaStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+
+                // ---- Настраиваем мониторинг (петля) ----
+                const monitorOk = setupMonitoring(mediaStream);
+                if (!monitorOk) {
+                    // Не фатально, запись продолжится без мониторинга
                 }
+
+                audioChunks = [];
+
+                let options = { mimeType: MIME_TYPE };
+                if (!MediaRecorder.isTypeSupported(MIME_TYPE)) {
+                    options = {};
+                    console.warn('Браузер не поддерживает ' + MIME_TYPE + ', используется стандартный');
+                }
+
+                mediaRecorder = new MediaRecorder(mediaStream, options);
+
+                mediaRecorder.ondataavailable = (event) => {
+                    if (event.data.size > 0) {
+                        audioChunks.push(event.data);
+                    }
+                };
+
+                mediaRecorder.onstop = () => {
+                    // Останавливаем мониторинг
+                    stopMonitoring();
+
+                    // Освобождаем треки микрофона (но они уже могут быть закрыты)
+                    if (mediaStream) {
+                        mediaStream.getTracks().forEach(track => track.stop());
+                        mediaStream = null;
+                    }
+
+                    // Собираем blob
+                    const mime = mediaRecorder.mimeType || MIME_TYPE;
+                    recordedBlob = new Blob(audioChunks, { type: mime });
+
+                    const now = new Date();
+                    const dateStr = now.toISOString().slice(0, 19).replace(/[-:T]/g, '');
+                    recordedFileName = `recording_${dateStr}${FILE_EXT}`;
+
+                    updateFileInfo(recordedBlob, recordedFileName);
+
+                    resetUI();
+                    isRecording = false;
+                    recordBtn.disabled = false;
+                    statusText.textContent = '✅ Запись сохранена';
+                };
+
+                mediaRecorder.start(1000);
+                isRecording = true;
+                recordBtn.disabled = false;
+                recordBtn.textContent = '⏹️ Стоп';
+                recordBtn.classList.add('recording');
+                statusText.textContent = '🔴 Запись...';
+
+                seconds = 0;
+                timerDisplay.textContent = '00:00';
+                clearInterval(timerInterval);
+                timerInterval = setInterval(() => {
+                    seconds++;
+                    timerDisplay.textContent = formatTime(seconds);
+                }, 1000);
+
+                saveBtn.disabled = true;
+                recordedBlob = null;
+                recordedFileName = '';
+                fileNameSpan.textContent = '… запись …';
+                fileSizeSpan.textContent = '';
+
+            } catch (err) {
+                console.error('Ошибка доступа к микрофону:', err);
+                showError('❌ Нет доступа к микрофону: ' + err.message);
+                resetUI();
+                recordBtn.disabled = false;
+                statusText.textContent = '⚠️ Ошибка';
+                isRecording = false;
+                stopMonitoring();
+                if (mediaStream) {
+                    mediaStream.getTracks().forEach(track => track.stop());
+                    mediaStream = null;
+                }
+            }
+        }
+
+        // ---- Остановка записи ----
+        function stopRecording() {
+            if (mediaRecorder && mediaRecorder.state === 'recording') {
+                mediaRecorder.stop();
+                recordBtn.disabled = true;
+                statusText.textContent = '⏳ Обработка...';
             } else {
-                updateUI();
+                resetUI();
+                isRecording = false;
+                recordBtn.disabled = false;
+                statusText.textContent = '⏸️ Готов';
+                stopMonitoring();
             }
         }
 
-        function listenToUserUpdates() {
-            if (!currentUserId) return;
-            
-            setInterval(async () => {
-                if (currentUserId) {
-                    try {
-                        const userDoc = await getDoc(doc(db, "users", currentUserId));
-                        if (userDoc.exists()) {
-                            const newData = userDoc.data();
-                            if (newData.balance !== currentUser.balance) {
-                                currentUser.balance = newData.balance;
-                                document.getElementById('balanceAmount').textContent = currentUser.balance;
-                                showToast(`🎉 Баланс обновлен: ${currentUser.balance} баллов`);
-                            }
-                            if (newData.totalSpent !== currentUser.totalSpent) {
-                                currentUser.totalSpent = newData.totalSpent;
-                                loadHistory();
-                            }
-                        }
-                    } catch (error) {
-                        console.error('Ошибка обновления баланса:', error);
-                    }
-                }
-            }, 5000);
+        // ---- Сохранение ----
+        function saveFile() {
+            if (!recordedBlob || !recordedFileName) {
+                showError('Нет файла для сохранения');
+                return;
+            }
+            try {
+                const link = document.createElement('a');
+                link.href = URL.createObjectURL(recordedBlob);
+                link.download = recordedFileName;
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+                setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+            } catch (err) {
+                showError('Ошибка сохранения: ' + err.message);
+            }
         }
 
-        // Инициализация
-        document.getElementById('registerBtn').addEventListener('click', async () => {
-            const name = document.getElementById('userName').value.trim();
-            const phone = document.getElementById('userPhone').value.trim();
-            const success = await registerUser(name, phone);
-            if (success) {
-                updateUI();
-                listenToUserUpdates();
+        // ---- Обработчики кнопок ----
+        recordBtn.addEventListener('click', () => {
+            if (isRecording) {
+                stopRecording();
+            } else {
+                startRecording();
             }
         });
-        
-        document.getElementById('loginBtn').addEventListener('click', async () => {
-            const phone = document.getElementById('userPhone').value.trim();
-            const success = await loginByPhone(phone);
-            if (success) {
-                updateUI();
-                listenToUserUpdates();
+
+        saveBtn.addEventListener('click', saveFile);
+
+        // ---- Очистка при закрытии страницы ----
+        window.addEventListener('beforeunload', () => {
+            if (mediaRecorder && mediaRecorder.state === 'recording') {
+                mediaRecorder.stop();
+            }
+            stopMonitoring();
+            if (mediaStream) {
+                mediaStream.getTracks().forEach(track => track.stop());
             }
         });
-        
-        document.getElementById('logoutBtn').addEventListener('click', logout);
-        document.getElementById('barcodeSection').addEventListener('click', showBarcodeLarge);
-        
-        // Запуск
-        checkSavedSession();
-        
-        // Если после проверки есть пользователь, запускаем обновления
-        if (currentUserId) {
-            listenToUserUpdates();
-        }
-    </script>
+
+    })();
+</script>
 </body>
 </html>
