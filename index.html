@@ -76,14 +76,6 @@ select.input{appearance:none;padding-right:36px}
   <button class="btn" id="btnLoginQrGo">Войти</button>
 </div></div>
 
-<div id="scanModal" class="modal"><div class="modal-body">
-  <div class="modal-head"><b id="scanTitle">Сканировать</b><button class="close-btn" id="btnScanClose">✕</button></div>
-  <div id="qrReader"></div>
-  <p class="muted small" style="text-align:center;margin:14px 0 8px">или введите код</p>
-  <input id="scanInput" class="input" placeholder="" autocomplete="off"/>
-  <button class="btn" id="btnScanManualGo">Продолжить</button>
-</div></div>
-
 <div id="sortModal" class="modal"><div class="modal-body" id="sortBody"></div></div>
 
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
@@ -387,64 +379,105 @@ function renderSortModal() {
   openModal('sortModal');
 }
 
-// Логика камеры внутри модалки СЦ
+// ИСПРАВЛЕННАЯ РАБОТА С КАМЕРОЙ В СЦ
 let sortScanner = null, sortCamMode = '';
 
-async function openSortCamera(mode) {
-  sortCamMode = mode;
-  document.getElementById('sortCameraWrap').style.display = 'block';
-  if (!sortScanner) sortScanner = new Html5Qrcode('sortQrReader');
-  
-  try {
-    await sortScanner.start({ facingMode: "environment" }, { fps: 10, qrbox: { width: 250, height: 250 } },
-      (text) => {
-        if (sortCamMode === 'box') {
-          state.sortingBoxCode = text.trim().toLowerCase();
-          stopSortCamera();
-          renderSortModal();
-        } else if (sortCamMode === 'product') {
-          const q = String(text||'').trim().toLowerCase();
-          if (q in state.expected && state.scanned[q] < state.expected[q]) {
-            state.scanned[q]++;
-            toast(`✓ ${q} (${state.scanned[q]}/${state.expected[q]})`, 'ok');
-            renderSortModal(); // Перерисовываем, чтобы обновить счетчики
-          } else if (!(q in state.expected)) {
-            toast('Товар не из заказа', 'err');
-          }
-        }
-      }, () => {});
-  } catch(e) { toast('Камера недоступна', 'err'); }
-}
-
 function stopSortCamera() {
-  if (sortScanner) { try { sortScanner.stop(); } catch(e){} }
+  if (sortScanner) { 
+    const s = sortScanner;
+    sortScanner = null;
+    try { s.stop().catch(()=>{}); } catch(e){}
+  }
   const wrap = document.getElementById('sortCameraWrap');
   if (wrap) wrap.style.display = 'none';
 }
 
+async function openSortCamera(mode) {
+  // Останавливаем предыдущий, если запущен
+  if (sortScanner) {
+    try { await sortScanner.stop(); } catch(e){}
+    sortScanner = null;
+  }
+
+  sortCamMode = mode;
+  document.getElementById('sortCameraWrap').style.display = 'block';
+  
+  setTimeout(async () => {
+    try {
+      const el = document.getElementById('sortQrReader');
+      if (!el) return;
+
+      sortScanner = new Html5Qrcode('sortQrReader');
+      await sortScanner.start({ facingMode: "environment" }, { fps: 10, qrbox: { width: 250, height: 250 } },
+        (text) => {
+          if (sortCamMode === 'box') {
+            state.sortingBoxCode = text.trim().toLowerCase();
+            stopSortCamera();
+            renderSortModal();
+          } else if (sortCamMode === 'product') {
+            const q = String(text||'').trim().toLowerCase();
+            if (q in state.expected && state.scanned[q] < state.expected[q]) {
+              state.scanned[q]++;
+              toast(`✓ ${q} (${state.scanned[q]}/${state.expected[q]})`, 'ok');
+              renderSortModal(); // Перерисовываем, чтобы обновить счетчики
+            } else if (!(q in state.expected)) {
+              toast('Товар не из заказа', 'err');
+            }
+          }
+        }, () => {});
+    } catch(e) { 
+      console.error(e);
+      toast('Камера недоступна', 'err'); 
+    }
+  }, 150);
+}
+
 // Модалки сканеров (вход)
 let loginScanner = null;
+
+function stopLoginScanner() {
+  if (loginScanner) {
+    const s = loginScanner;
+    loginScanner = null;
+    try { s.stop().catch(()=>{}); } catch(e){}
+  }
+}
+
 async function openLoginScanner() {
+  if (loginScanner) {
+    try { await loginScanner.stop(); } catch(e){}
+    loginScanner = null;
+  }
+
   openModal('scanLoginModal');
-  if (!loginScanner) loginScanner = new Html5Qrcode('qrLoginReader');
-  try {
-    await loginScanner.start({ facingMode: "environment" }, { fps: 10, qrbox: { width: 250, height: 250 } },
-      (text) => {
-        loginScanner.stop();
-        closeModal('scanLoginModal');
-        document.getElementById('loginQrInputManual').value = text;
-        document.getElementById('btnLoginManual').click();
-      }, () => {});
-  } catch(e) { toast('Камера недоступна', 'err'); }
+  
+  setTimeout(async () => {
+    try {
+      const el = document.getElementById('qrLoginReader');
+      if (!el) return;
+      
+      loginScanner = new Html5Qrcode('qrLoginReader');
+      await loginScanner.start({ facingMode: "environment" }, { fps: 10, qrbox: { width: 250, height: 250 } },
+        (text) => {
+          stopLoginScanner();
+          closeModal('scanLoginModal');
+          document.getElementById('loginQrInputManual').value = text;
+          document.getElementById('btnLoginManual').click();
+        }, () => {});
+    } catch(e) { 
+      console.error(e);
+      toast('Камера недоступна', 'err'); 
+    }
+  }, 150);
 }
 
 document.getElementById('btnScanLoginClose').onclick = () => {
-  if (loginScanner) loginScanner.stop();
+  stopLoginScanner();
   closeModal('scanLoginModal');
 };
 
 document.getElementById('btnLoginQrGo').onclick = () => {
-  if (loginScanner) loginScanner.stop();
+  stopLoginScanner();
   closeModal('scanLoginModal');
   document.getElementById('loginQrInputManual').value = document.getElementById('loginQrInput').value;
   document.getElementById('btnLoginManual').click();
