@@ -1,462 +1,492 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-    <title>Диктофон OGG с мониторингом</title>
-    <style>
-        * {
-            box-sizing: border-box;
-            margin: 0;
-        }
-        body {
-            font-family: system-ui, -apple-system, sans-serif;
-            background: #1a1a2e;
-            min-height: 100vh;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            padding: 16px;
-        }
-        .card {
-            background: #16213e;
-            padding: 2rem 2rem 2.5rem;
-            border-radius: 40px;
-            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
-            max-width: 480px;
-            width: 100%;
-            text-align: center;
-            color: #eee;
-        }
-        h1 {
-            font-size: 1.8rem;
-            font-weight: 500;
-            letter-spacing: 1px;
-            margin-bottom: 0.5rem;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 10px;
-        }
-        h1 small {
-            font-size: 0.9rem;
-            background: #0f3460;
-            padding: 4px 12px;
-            border-radius: 40px;
-            font-weight: 400;
-            color: #a8d8ea;
-        }
-        .status {
-            background: #0f3460;
-            padding: 10px 16px;
-            border-radius: 60px;
-            margin: 20px 0 18px;
-            font-size: 1rem;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 10px;
-            flex-wrap: wrap;
-        }
-        .status span {
-            opacity: 0.8;
-        }
-        .timer {
-            font-feature-settings: "tnum";
-            font-variant-numeric: tabular-nums;
-            background: #1a1a2e;
-            padding: 4px 14px;
-            border-radius: 40px;
-            font-size: 1.2rem;
-            font-weight: 600;
-            letter-spacing: 1px;
-            color: #4fc3f7;
-        }
-        .btn-group {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 14px;
-            margin: 20px 0 10px;
-        }
-        button {
-            background: #0f3460;
-            border: none;
-            color: white;
-            padding: 14px 28px;
-            border-radius: 60px;
-            font-size: 1.1rem;
-            font-weight: 500;
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            cursor: pointer;
-            transition: 0.2s;
-            box-shadow: 0 4px 0 #0a1a2e;
-            flex: 1 1 auto;
-            min-width: 130px;
-            justify-content: center;
-        }
-        button:active {
-            transform: translateY(2px);
-            box-shadow: 0 2px 0 #0a1a2e;
-        }
-        button:disabled {
-            opacity: 0.4;
-            transform: translateY(0);
-            box-shadow: 0 4px 0 #0a1a2e;
-            pointer-events: none;
-        }
-        .record-btn {
-            background: #e94560;
-            box-shadow: 0 4px 0 #a02040;
-        }
-        .record-btn.recording {
-            background: #c62840;
-            animation: pulse 1s infinite;
-        }
-        .save-btn {
-            background: #2e7d32;
-            box-shadow: 0 4px 0 #1b4a1f;
-        }
-        .save-btn:disabled {
-            opacity: 0.3;
-        }
-        @keyframes pulse {
-            0% { opacity: 1; }
-            50% { opacity: 0.6; }
-            100% { opacity: 1; }
-        }
-        .file-info {
-            margin: 22px 0 10px;
-            background: #0a1a2e;
-            padding: 12px 16px;
-            border-radius: 30px;
-            font-size: 0.9rem;
-            word-break: break-all;
-            color: #b0c4de;
-            border: 1px solid #1f3a5f;
-        }
-        .file-info strong {
-            color: #81d4fa;
-        }
-        .footer {
-            margin-top: 18px;
-            font-size: 0.8rem;
-            opacity: 0.5;
-        }
-        .error {
-            color: #ff8a80;
-            background: #3e1a1a;
-            padding: 6px 12px;
-            border-radius: 40px;
-            margin-top: 12px;
-            display: inline-block;
-        }
-        .monitor-badge {
-            background: #0a1a2e;
-            padding: 6px 14px;
-            border-radius: 30px;
-            font-size: 0.8rem;
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            margin-top: 8px;
-            color: #81d4fa;
-        }
-    </style>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Курсив Маркет — Сортировочный Центр</title>
+<style>
+:root{--bg:#0b1020;--card:#141b33;--card2:#1b2444;--text:#e8ecff;--muted:#8b95c2;
+  --accent:#5b7cff;--accent2:#7c5bff;--ok:#25d18a;--err:#ff5b6e;--warn:#ffc107;
+  --blue:#5b9cff;--orange:#ff8a00;--border:#26305a}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
+  background:radial-gradient(1200px 800px at 20% -10%, #1a2350, #0b1020 60%);
+  color:var(--text);min-height:100vh}
+.wrap{max-width:520px;margin:0 auto;min-height:100vh;display:flex;flex-direction:column}
+.header{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;border-bottom:1px solid var(--border)}
+.logo-sm{font-weight:700}
+.logo-sm span{background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.content{padding:16px;flex:1}
+h2{font-size:20px;margin:0 0 12px}
+h3{font-size:15px;color:var(--muted);font-weight:600;margin:0 0 10px}
+.muted{color:var(--muted)} .small{font-size:12px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:16px;margin-bottom:14px}
+.input{width:100%;padding:13px 14px;border-radius:12px;border:1px solid var(--border);
+  background:#0f1530;color:var(--text);font-size:15px;margin-bottom:10px;font-family:inherit;outline:none}
+.input:focus{border-color:var(--accent)}
+.btn{width:100%;padding:13px;border-radius:12px;border:none;cursor:pointer;font-size:15px;font-weight:600;
+  background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;font-family:inherit;transition:transform .1s;margin-bottom:8px}
+.btn:active{transform:scale(.98)}
+.btn.ghost{background:transparent;border:1px solid var(--border);color:var(--muted)}
+.btn.small{width:auto;padding:8px 14px;font-size:13px;border-radius:10px;margin:0}
+.btn.ok{background:var(--ok)}
+.btn.blue{background:linear-gradient(135deg,#4b8cff,#6b6bff)}
+.btn:disabled{opacity:.5;cursor:wait}
+.login-wrap{display:flex;align-items:center;justify-content:center;min-height:100vh;padding:20px}
+.panel{width:100%;max-width:400px;background:var(--card);border:1px solid var(--border);border-radius:20px;padding:26px}
+.brand{text-align:center;margin-bottom:20px}
+.logo{width:56px;height:56px;border-radius:16px;display:inline-flex;align-items:center;justify-content:center;
+  font-size:28px;font-weight:800;background:linear-gradient(135deg,var(--accent),var(--accent2));margin-bottom:10px}
+.err{color:var(--err);font-size:13px;min-height:18px;margin-bottom:8px}
+.empty{padding:30px;text-align:center;color:var(--muted)}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.8);backdrop-filter:blur(6px);z-index:1000;
+  display:none;align-items:center;justify-content:center;padding:20px}
+.modal.show{display:flex}
+.modal-body{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:22px;
+  width:100%;max-width:460px;max-height:92vh;overflow-y:auto}
+.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+.modal-head b{font-size:17px}
+.close-btn{background:transparent;border:1px solid var(--border);color:var(--muted);width:32px;height:32px;
+  border-radius:10px;cursor:pointer;font-size:16px;display:flex;align-items:center;justify-content:center}
+#qrReader{width:100%;min-height:220px;border-radius:14px;overflow:hidden;background:#0a1024;border:1px solid var(--border)}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);padding:12px 20px;border-radius:12px;
+  background:var(--card2);border:1px solid var(--border);font-size:14px;z-index:9999;animation:up .2s;max-width:90vw}
+.toast.ok{border-color:var(--ok)} .toast.err{border-color:var(--err)}
+@keyframes up{from{opacity:0;transform:translate(-50%,10px)}to{opacity:1;transform:translate(-50%,0)}}
+.order-card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:16px;margin-bottom:14px}
+.badge{padding:3px 10px;border-radius:999px;font-size:11px;font-weight:600;white-space:nowrap}
+.badge.sc{background:rgba(255,193,7,.15);color:var(--warn)}
+.unit-row{display:flex;align-items:center;gap:10px;padding:10px 12px;background:var(--card2);
+  border-radius:10px;margin-bottom:6px;font-size:13px;border:1px solid var(--border);transition:all .2s}
+.unit-row.done{border-color:var(--ok);background:rgba(37,209,138,.1)}
+.unit-row .qr{font-family:monospace;font-weight:700;color:#a5b8ff}
+.unit-row .cnt{color:var(--muted);margin-left:auto;font-family:monospace}
+.unit-row.done .cnt{color:var(--ok)}
+select.input{appearance:none;padding-right:36px}
+</style>
 </head>
 <body>
+<div class="wrap" id="root"></div>
 
-<div class="card">
-    <h1>
-        🎙️ Диктофон
-        <small>OGG</small>
-    </h1>
+<div id="scanLoginModal" class="modal"><div class="modal-body">
+  <div class="modal-head"><b>Вход по QR</b><button class="close-btn" id="btnScanLoginClose">✕</button></div>
+  <div id="qrLoginReader"></div>
+  <p class="muted small" style="text-align:center;margin:14px 0 8px">или введите код вручную</p>
+  <input id="loginQrInput" class="input" placeholder="sc:..." autocomplete="off"/>
+  <button class="btn" id="btnLoginQrGo">Войти</button>
+</div></div>
 
-    <div class="status">
-        <span id="statusText">⏸️ Готов</span>
-        <span class="timer" id="timerDisplay">00:00</span>
-    </div>
+<div id="scanModal" class="modal"><div class="modal-body">
+  <div class="modal-head"><b id="scanTitle">Сканировать</b><button class="close-btn" id="btnScanClose">✕</button></div>
+  <div id="qrReader"></div>
+  <p class="muted small" style="text-align:center;margin:14px 0 8px">или введите код</p>
+  <input id="scanInput" class="input" placeholder="" autocomplete="off"/>
+  <button class="btn" id="btnScanManualGo">Продолжить</button>
+</div></div>
 
-    <div class="btn-group">
-        <button id="recordBtn" class="record-btn">🔴 Запись</button>
-        <button id="saveBtn" class="save-btn" disabled>💾 Сохранить</button>
-    </div>
+<div id="sortModal" class="modal"><div class="modal-body" id="sortBody"></div></div>
 
-    <div class="monitor-badge" id="monitorBadge">🔊 Мониторинг: <span id="monitorStatus">выкл</span></div>
-
-    <div class="file-info" id="fileInfo">
-        <strong>Файл:</strong> <span id="fileName">—</span><br />
-        <span id="fileSize"></span>
-    </div>
-
-    <div id="errorMsg" class="error" style="display: none;"></div>
-    <div class="footer">ogg / opus · слышите себя в наушниках</div>
-</div>
-
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
+<script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
 <script>
-    (function() {
-        // ---- DOM ----
-        const recordBtn = document.getElementById('recordBtn');
-        const saveBtn = document.getElementById('saveBtn');
-        const statusText = document.getElementById('statusText');
-        const timerDisplay = document.getElementById('timerDisplay');
-        const fileNameSpan = document.getElementById('fileName');
-        const fileSizeSpan = document.getElementById('fileSize');
-        const errorMsg = document.getElementById('errorMsg');
-        const monitorStatus = document.getElementById('monitorStatus');
+const firebaseConfig = {
+  apiKey: "AIzaSyBlZ5ZtyTXgtXxSJAx1jOxwhTrzlHRJmo",
+  authDomain: "bk-cashier.firebaseapp.com",
+  databaseURL: "https://bk-cashier-default-rtdb.asia-southeast1.firebasedatabase.app",
+  projectId: "bk-cashier",
+  storageBucket: "bk-cashier.firebasestorage.app",
+  messagingSenderId: "385000840969",
+  appId: "1:385000840969:web:1ec8d09176b6551dc0fdd8"
+};
+firebase.initializeApp(firebaseConfig);
+const db = firebase.database();
+db.goOnline();
 
-        // ---- State ----
-        let mediaRecorder = null;
-        let audioChunks = [];
-        let isRecording = false;
-        let timerInterval = null;
-        let seconds = 0;
-        let recordedBlob = null;
-        let recordedFileName = '';
+const fmt = n => new Intl.NumberFormat('ru-RU').format(Number(n)||0) + ' ₽';
+const digits = v => String(v||'').replace(/\D/g,'');
+const esc = s => String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
-        // Аудио-контекст и узлы для мониторинга
-        let audioContext = null;
-        let sourceNode = null;
-        let gainNode = null;
-        let destinationNode = null;
-        let mediaStream = null;
+function toast(msg, type){
+  const t = document.createElement('div');
+  t.className = 'toast ' + (type||'');
+  t.textContent = msg;
+  document.body.appendChild(t);
+  setTimeout(()=>t.remove(), 2800);
+}
+function openModal(id){ document.getElementById(id).classList.add('show'); }
+function closeModal(id){ document.getElementById(id).classList.remove('show'); }
+function getPvzCity(pvz){
+  if (!pvz) return '';
+  if (pvz.city) return pvz.city;
+  const parts = String(pvz.address||'').split(',');
+  return parts[0] ? parts[0].trim() : '';
+}
 
-        // ---- Конфиг ----
-        const MIME_TYPE = 'audio/ogg; codecs=opus';
-        const FILE_EXT = '.ogg';
+const state = {
+  scId:null, sc:null, orders:{}, pvzList:{},
+  activeOrderId: null, activeOrder: null,
+  sortingBoxCode: '', sortingPvzId: '',
+  expected: {}, scanned: {}, units: []
+};
 
-        // ---- Вспомогательные функции ----
-        function formatTime(sec) {
-            const m = String(Math.floor(sec / 60)).padStart(2, '0');
-            const s = String(sec % 60).padStart(2, '0');
-            return `${m}:${s}`;
-        }
+let unsubSC = null, unsubOrders = null, unsubPvz = null;
+let renderPending = false;
+function renderSoon(){
+  if (renderPending) return;
+  renderPending = true;
+  requestAnimationFrame(()=>{ renderPending = false; render(); });
+}
 
-        function showError(msg) {
-            errorMsg.textContent = msg;
-            errorMsg.style.display = 'block';
-            setTimeout(() => { errorMsg.style.display = 'none'; }, 5000);
-        }
+function renderLogin(){
+  document.getElementById('root').innerHTML = `
+    <div class="login-wrap"><div class="panel">
+      <div class="brand"><div class="logo">С</div><h1>Курсив СЦ</h1></div>
+      <h2>Вход для Сотрудника СЦ</h2>
+      <p class="muted small">Отсканируйте ваш персональный QR-код</p>
+      <button class="btn" id="btnOpenScanLogin">📷 Сканировать QR</button>
+      <input id="loginQrInputManual" class="input" placeholder="или введите sc:..." style="margin-top:14px"/>
+      <div class="err" id="err"></div>
+      <button class="btn ghost" id="btnLoginManual">Войти вручную</button>
+    </div></div>
+  `;
+  
+  const doLogin = async (val) => {
+    val = String(val||'').trim();
+    if (!val.startsWith('sc:')) { document.getElementById('err').textContent = 'Неверный формат QR'; return; }
+    const scId = val.replace('sc:', '');
+    document.getElementById('err').textContent = '';
+    try {
+      const snap = await db.ref('sortingCenters/'+scId).once('value');
+      if (!snap.exists()) throw new Error('СЦ не найден');
+      localStorage.setItem('sc_session', scId);
+      subscribe(scId);
+    } catch(e) {
+      document.getElementById('err').textContent = e.message;
+    }
+  };
 
-        function resetUI() {
-            clearInterval(timerInterval);
-            timerInterval = null;
-            seconds = 0;
-            timerDisplay.textContent = '00:00';
-            recordBtn.textContent = '🔴 Запись';
-            recordBtn.classList.remove('recording');
-            statusText.textContent = '⏸️ Готов';
-            monitorStatus.textContent = 'выкл';
-        }
+  document.getElementById('btnOpenScanLogin').onclick = () => openLoginScanner();
+  document.getElementById('btnLoginManual').onclick = () => doLogin(document.getElementById('loginQrInputManual').value);
+}
 
-        function updateFileInfo(blob, name) {
-            if (blob && name) {
-                fileNameSpan.textContent = name;
-                fileSizeSpan.textContent = `📦 ${(blob.size / 1024).toFixed(1)} KB`;
-                saveBtn.disabled = false;
-            } else {
-                fileNameSpan.textContent = '—';
-                fileSizeSpan.textContent = '';
-                saveBtn.disabled = true;
-            }
-        }
+function subscribe(scId){
+  state.scId = scId;
+  if (unsubSC) try{unsubSC();}catch(e){}
+  if (unsubOrders) try{unsubOrders();}catch(e){}
+  if (unsubPvz) try{unsubPvz();}catch(e){}
 
-        // ---- Остановка мониторинга ----
-        function stopMonitoring() {
-            if (audioContext && audioContext.state !== 'closed') {
-                try {
-                    audioContext.close();
-                } catch (e) {}
-            }
-            audioContext = null;
-            sourceNode = null;
-            gainNode = null;
-            destinationNode = null;
-            monitorStatus.textContent = 'выкл';
-        }
+  const scRef = db.ref('sortingCenters/'+scId);
+  const scCb = snap => {
+    if (!snap.exists()){ logout(); return; }
+    state.sc = snap.val(); renderSoon();
+  };
+  scRef.on('value', scCb);
+  unsubSC = () => scRef.off('value', scCb);
 
-        // ---- Настройка мониторинга (петля: микрофон → динамики) ----
-        function setupMonitoring(stream) {
-            try {
-                // Создаём контекст
-                audioContext = new (window.AudioContext || window.webkitAudioContext)();
+  const pvzRef = db.ref('pvz');
+  const pvzCb = snap => { state.pvzList = snap.val() || {}; renderSoon(); };
+  pvzRef.on('value', pvzCb);
+  unsubPvz = () => pvzRef.off('value', pvzCb);
 
-                // Создаём источник из микрофона
-                sourceNode = audioContext.createMediaStreamSource(stream);
+  const oRef = db.ref('orderIndex');
+  const oCb = snap => {
+    const all = snap.val() || {};
+    const filtered = {};
+    for (const [id, o] of Object.entries(all)) {
+      if (o.status === 'sc_pending') filtered[id] = o;
+    }
+    state.orders = filtered;
+    renderSoon();
+  };
+  oRef.on('value', oCb);
+  unsubOrders = () => oRef.off('value', oCb);
+}
 
-                // Узел усиления (опционально, можно регулировать громкость)
-                gainNode = audioContext.createGain();
-                gainNode.gain.value = 0.8; // чуть тише, чтобы не было свиста
+function logout(){
+  if (unsubSC) try{unsubSC();}catch(e){}
+  if (unsubOrders) try{unsubOrders();}catch(e){}
+  if (unsubPvz) try{unsubPvz();}catch(e){}
+  unsubSC = unsubOrders = unsubPvz = null;
+  localStorage.removeItem('sc_session');
+  state.scId = null; state.sc = null; state.orders = {};
+  render();
+}
 
-                // Назначаем выход — динамики (destination)
-                sourceNode.connect(gainNode);
-                gainNode.connect(audioContext.destination);
+function render(){
+  if (!state.scId || !state.sc){ renderLogin(); return; }
+  
+  const orders = Object.entries(state.orders).sort(([,a],[,b])=>a.ts-b.ts);
+  
+  document.getElementById('root').innerHTML = `
+    <div class="header">
+      <div class="logo-sm">Курсив <span>СЦ</span></div>
+      <button class="btn ghost small" id="btnLogout">Выйти</button>
+    </div>
+    <div class="content">
+      <h2>${esc(state.sc.name)}</h2>
+      <h3>Заказы на сортировку (${orders.length})</h3>
+      
+      ${orders.length ? orders.map(([id, o]) => `
+        <div class="order-card">
+          <div style="display:flex;justify-content:space-between;margin-bottom:8px">
+            <b>Заказ #${id.slice(-4)}</b>
+            <span class="badge sc">Ожидает сортировки</span>
+          </div>
+          <div style="font-size:14px;margin-bottom:6px">Клиент: ${esc(o.phone)}</div>
+          <div class="muted small" style="margin-bottom:10px">Товаров: ${o.total ? '—' : '—'}</div>
+          <button class="btn blue" data-startsort="${id}">Начать сортировку</button>
+        </div>
+      `).join('') : '<div class="empty">Нет заказов для сортировки</div>'}
+    </div>
+  `;
+  document.getElementById('btnLogout').onclick = logout;
+}
 
-                monitorStatus.textContent = 'вкл';
-                return true;
-            } catch (err) {
-                console.warn('Не удалось настроить мониторинг:', err);
-                monitorStatus.textContent = 'ошибка';
-                return false;
-            }
-        }
+function openSortModal(orderId) {
+  const o = state.orders[orderId];
+  if (!o) return;
+  
+  // Запрашиваем полный заказ из users
+  db.ref('users/'+o.phone+'/orders/'+orderId).once('value').then(snap => {
+    if (!snap.exists()) { toast('Заказ не найден', 'err'); return; }
+    const fullOrder = snap.val();
+    state.activeOrderId = orderId;
+    state.activeOrder = { ...o, ...fullOrder };
+    
+    // Инициализируем сканирование товаров
+    state.sortingBoxCode = '';
+    state.sortingPvzId = '';
+    const units = Array.isArray(state.activeOrder.units) ? state.activeOrder.units : [];
+    const expected = {}, scanned = {};
+    for (const u of units) {
+      const q = String(u.qr||'').toLowerCase();
+      if (!q) continue;
+      expected[q] = (expected[q] || 0) + 1;
+      scanned[q] = 0;
+    }
+    state.units = units;
+    state.expected = expected;
+    state.scanned = scanned;
+    
+    renderSortModal();
+  });
+}
 
-        // ---- Завершение записи ----
-        function finishRecording() {
-            if (mediaRecorder && mediaRecorder.state === 'recording') {
-                mediaRecorder.stop();
-            }
-        }
+function renderSortModal() {
+  const o = state.activeOrder;
+  if (!o) return;
+  
+  const pvzOptions = Object.entries(state.pvzList).map(([id, p]) => 
+    `<option value="${id}" ${state.sortingPvzId === id ? 'selected' : ''}>${esc(p.name)} (${esc(getPvzCity(p))})</option>`
+  ).join('');
+  
+  const unitKeys = Object.keys(state.expected);
+  const unitsHtml = unitKeys.map(q => {
+    const got = state.scanned[q]||0, need = state.expected[q];
+    return `<div class="unit-row ${got>=need?'done':''}">
+      <div class="qr">${esc(q)}</div>
+      <div class="cnt">${got}/${need}</div>
+    </div>`;
+  }).join('');
+  
+  const allScanned = unitKeys.every(q => state.scanned[q] >= state.expected[q]);
+  const canFinish = state.sortingBoxCode && state.sortingPvzId && allScanned;
+  
+  document.getElementById('sortBody').innerHTML = `
+    <div class="modal-head"><b>Сортировка заказа</b><button class="close-btn" id="btnSortClose">✕</button></div>
+    
+    <div class="muted small" style="margin-bottom:6px">1. Отсканируйте QR коробки (box…)</div>
+    <input id="sortBoxInput" class="input" placeholder="box000000000" value="${esc(state.sortingBoxCode)}"/>
+    
+    <div class="muted small" style="margin-bottom:6px;margin-top:14px">2. Выберите ПВЗ назначения</div>
+    <select id="sortPvzSelect" class="input">
+      <option value="">— Выберите ПВЗ —</option>
+      ${pvzOptions}
+    </select>
+    
+    <div class="muted small" style="margin-bottom:6px;margin-top:14px">3. Отсканируйте товары (${unitKeys.length} шт.)</div>
+    <button class="btn small ghost" id="btnScanSortProducts" style="margin-bottom:10px">📷 Сканировать товары камерой</button>
+    <div style="max-height:200px;overflow-y:auto;margin-bottom:14px;">
+      ${unitsHtml}
+    </div>
+    
+    <button class="btn ok" id="btnFinishSort" ${canFinish ? '' : 'disabled'}>Закончить сортировку</button>
+  `;
+  
+  document.getElementById('btnSortClose').onclick = () => {
+    state.activeOrder = null;
+    state.activeOrderId = null;
+    closeModal('sortModal');
+  };
+  
+  document.getElementById('sortBoxInput').onchange = (e) => {
+    state.sortingBoxCode = e.target.value.trim().toLowerCase();
+    renderSortModal();
+  };
+  
+  document.getElementById('sortPvzSelect').onchange = (e) => {
+    state.sortingPvzId = e.target.value;
+    renderSortModal();
+  };
+  
+  document.getElementById('btnScanSortProducts').onclick = () => {
+    openScanner('sort_products');
+  };
+  
+  document.getElementById('btnFinishSort').onclick = async () => {
+    const btn = document.getElementById('btnFinishSort');
+    btn.disabled = true; btn.textContent = 'Сохраняем…';
+    
+    try {
+      const pvz = state.pvzList[state.sortingPvzId];
+      if (!pvz) throw new Error('ПВЗ не найден');
+      
+      const updates = {};
+      const boxCode = state.sortingBoxCode;
+      
+      // Обновляем orderIndex
+      updates['orderIndex/'+state.activeOrderId+'/status'] = 'transit';
+      updates['orderIndex/'+state.activeOrderId+'/boxCode'] = boxCode;
+      updates['orderIndex/'+state.activeOrderId+'/pvzId'] = state.sortingPvzId;
+      updates['orderIndex/'+state.activeOrderId+'/pvzName'] = pvz.name;
+      updates['orderIndex/'+state.activeOrderId+'/pvzCity'] = getPvzCity(pvz);
+      
+      // Обновляем в users
+      updates['users/'+o.phone+'/orders/'+state.activeOrderId+'/status'] = 'transit';
+      updates['users/'+o.phone+'/orders/'+state.activeOrderId+'/boxCode'] = boxCode;
+      updates['users/'+o.phone+'/orders/'+state.activeOrderId+'/pvzId'] = state.sortingPvzId;
+      updates['users/'+o.phone+'/orders/'+state.activeOrderId+'/pvzName'] = pvz.name;
+      updates['users/'+o.phone+'/orders/'+state.activeOrderId+'/pvzAddress'] = pvz.address;
+      updates['users/'+o.phone+'/orders/'+state.activeOrderId+'/pvzCity'] = getPvzCity(pvz);
+      
+      // Привязываем QR коробки к индексу
+      updates['boxIndex/'+boxCode] = { orderId: state.activeOrderId, phone: o.phone, pvzId: state.sortingPvzId };
+      
+      await db.ref().update(updates);
+      
+      toast('Сортировка завершена, заказ в пути', 'ok');
+      closeModal('sortModal');
+      state.activeOrder = null;
+      state.activeOrderId = null;
+      
+    } catch(e) {
+      toast(e.message, 'err');
+      btn.disabled = false; btn.textContent = 'Закончить сортировку';
+    }
+  };
+  
+  openModal('sortModal');
+}
 
-        // ---- Запуск записи с мониторингом ----
-        async function startRecording() {
-            try {
-                // Запрашиваем микрофон
-                mediaStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+// Глобальный сканер для товаров
+let globalScanBuffer = '';
+let globalScanLastTime = 0;
+const SCAN_TIMEOUT_MS = 120;
+const SCAN_MIN_LEN = 4;
 
-                // ---- Настраиваем мониторинг (петля) ----
-                const monitorOk = setupMonitoring(mediaStream);
-                if (!monitorOk) {
-                    // Не фатально, запись продолжится без мониторинга
-                }
+document.addEventListener('keydown', (e) => {
+  const ae = document.activeElement;
+  if (ae && ['INPUT','TEXTAREA','SELECT'].includes(ae.tagName)) return;
+  
+  if (!state.activeOrder) return; // сканируем только в модалке сортировки
+  
+  const now = Date.now();
+  if (now - globalScanLastTime > SCAN_TIMEOUT_MS) globalScanBuffer = '';
+  globalScanLastTime = now;
 
-                audioChunks = [];
+  if (e.key === 'Enter' || e.keyCode === 13){
+    const buf = globalScanBuffer.trim().toLowerCase();
+    globalScanBuffer = '';
+    if (buf.length >= SCAN_MIN_LEN){ e.preventDefault(); e.stopPropagation(); handleProductScan(buf); }
+    return;
+  }
+  if (e.key.length === 1 && !e.ctrlKey && !e.altKey && !e.metaKey){
+    globalScanBuffer += e.key;
+  }
+});
 
-                let options = { mimeType: MIME_TYPE };
-                if (!MediaRecorder.isTypeSupported(MIME_TYPE)) {
-                    options = {};
-                    console.warn('Браузер не поддерживает ' + MIME_TYPE + ', используется стандартный');
-                }
+function handleProductScan(qr) {
+  const q = String(qr||'').trim().toLowerCase();
+  if (!(q in state.expected)) { toast('Этот товар не из заказа', 'err'); return; }
+  if (state.scanned[q] >= state.expected[q]) { toast('Уже отсканировано', 'err'); return; }
+  state.scanned[q]++;
+  toast(`✓ ${q} (${state.scanned[q]}/${state.expected[q]})`, 'ok');
+  renderSortModal();
+}
 
-                mediaRecorder = new MediaRecorder(mediaStream, options);
+// Модалки сканеров
+let loginScanner = null, productScanner = null;
+let scanMode = '';
 
-                mediaRecorder.ondataavailable = (event) => {
-                    if (event.data.size > 0) {
-                        audioChunks.push(event.data);
-                    }
-                };
+async function openLoginScanner() {
+  openModal('scanLoginModal');
+  if (!loginScanner) loginScanner = new Html5Qrcode('qrLoginReader');
+  try {
+    await loginScanner.start({ facingMode: "environment" }, { fps: 10, qrbox: { width: 250, height: 250 } },
+      (text) => {
+        loginScanner.stop();
+        closeModal('scanLoginModal');
+        document.getElementById('loginQrInputManual').value = text;
+        document.getElementById('btnLoginManual').click();
+      }, () => {});
+  } catch(e) { toast('Камера недоступна', 'err'); }
+}
 
-                mediaRecorder.onstop = () => {
-                    // Останавливаем мониторинг
-                    stopMonitoring();
+async function openScanner(mode) {
+  scanMode = mode;
+  document.getElementById('scanTitle').textContent = 'Сканировать товар';
+  document.getElementById('scanInput').value = '';
+  openModal('scanModal');
+  if (!productScanner) productScanner = new Html5Qrcode('qrReader');
+  
+  try {
+    await productScanner.start({ facingMode: "environment" }, { fps: 10, qrbox: { width: 250, height: 250 } },
+      (text) => {
+        productScanner.stop();
+        closeModal('scanModal');
+        handleProductScan(text);
+      }, () => {});
+  } catch(e) { toast('Камера недоступна', 'err'); }
+}
 
-                    // Освобождаем треки микрофона (но они уже могут быть закрыты)
-                    if (mediaStream) {
-                        mediaStream.getTracks().forEach(track => track.stop());
-                        mediaStream = null;
-                    }
+document.getElementById('btnScanLoginClose').onclick = () => {
+  if (loginScanner) loginScanner.stop();
+  closeModal('scanLoginModal');
+};
 
-                    // Собираем blob
-                    const mime = mediaRecorder.mimeType || MIME_TYPE;
-                    recordedBlob = new Blob(audioChunks, { type: mime });
+document.getElementById('btnLoginQrGo').onclick = () => {
+  if (loginScanner) loginScanner.stop();
+  closeModal('scanLoginModal');
+  document.getElementById('loginQrInputManual').value = document.getElementById('loginQrInput').value;
+  document.getElementById('btnLoginManual').click();
+};
 
-                    const now = new Date();
-                    const dateStr = now.toISOString().slice(0, 19).replace(/[-:T]/g, '');
-                    recordedFileName = `recording_${dateStr}${FILE_EXT}`;
+document.getElementById('btnScanClose').onclick = () => {
+  if (productScanner) productScanner.stop();
+  closeModal('scanModal');
+};
 
-                    updateFileInfo(recordedBlob, recordedFileName);
+document.getElementById('btnScanManualGo').onclick = () => {
+  const v = document.getElementById('scanInput').value;
+  if (productScanner) productScanner.stop();
+  closeModal('scanModal');
+  handleProductScan(v);
+};
 
-                    resetUI();
-                    isRecording = false;
-                    recordBtn.disabled = false;
-                    statusText.textContent = '✅ Запись сохранена';
-                };
+document.addEventListener('click', (e) => {
+  const startBtn = e.target.closest('[data-startsort]');
+  if (startBtn) {
+    openSortModal(startBtn.dataset.startsort);
+    return;
+  }
+});
 
-                mediaRecorder.start(1000);
-                isRecording = true;
-                recordBtn.disabled = false;
-                recordBtn.textContent = '⏹️ Стоп';
-                recordBtn.classList.add('recording');
-                statusText.textContent = '🔴 Запись...';
-
-                seconds = 0;
-                timerDisplay.textContent = '00:00';
-                clearInterval(timerInterval);
-                timerInterval = setInterval(() => {
-                    seconds++;
-                    timerDisplay.textContent = formatTime(seconds);
-                }, 1000);
-
-                saveBtn.disabled = true;
-                recordedBlob = null;
-                recordedFileName = '';
-                fileNameSpan.textContent = '… запись …';
-                fileSizeSpan.textContent = '';
-
-            } catch (err) {
-                console.error('Ошибка доступа к микрофону:', err);
-                showError('❌ Нет доступа к микрофону: ' + err.message);
-                resetUI();
-                recordBtn.disabled = false;
-                statusText.textContent = '⚠️ Ошибка';
-                isRecording = false;
-                stopMonitoring();
-                if (mediaStream) {
-                    mediaStream.getTracks().forEach(track => track.stop());
-                    mediaStream = null;
-                }
-            }
-        }
-
-        // ---- Остановка записи ----
-        function stopRecording() {
-            if (mediaRecorder && mediaRecorder.state === 'recording') {
-                mediaRecorder.stop();
-                recordBtn.disabled = true;
-                statusText.textContent = '⏳ Обработка...';
-            } else {
-                resetUI();
-                isRecording = false;
-                recordBtn.disabled = false;
-                statusText.textContent = '⏸️ Готов';
-                stopMonitoring();
-            }
-        }
-
-        // ---- Сохранение ----
-        function saveFile() {
-            if (!recordedBlob || !recordedFileName) {
-                showError('Нет файла для сохранения');
-                return;
-            }
-            try {
-                const link = document.createElement('a');
-                link.href = URL.createObjectURL(recordedBlob);
-                link.download = recordedFileName;
-                document.body.appendChild(link);
-                link.click();
-                document.body.removeChild(link);
-                setTimeout(() => URL.revokeObjectURL(link.href), 1000);
-            } catch (err) {
-                showError('Ошибка сохранения: ' + err.message);
-            }
-        }
-
-        // ---- Обработчики кнопок ----
-        recordBtn.addEventListener('click', () => {
-            if (isRecording) {
-                stopRecording();
-            } else {
-                startRecording();
-            }
-        });
-
-        saveBtn.addEventListener('click', saveFile);
-
-        // ---- Очистка при закрытии страницы ----
-        window.addEventListener('beforeunload', () => {
-            if (mediaRecorder && mediaRecorder.state === 'recording') {
-                mediaRecorder.stop();
-            }
-            stopMonitoring();
-            if (mediaStream) {
-                mediaStream.getTracks().forEach(track => track.stop());
-            }
-        });
-
-    })();
+(function boot(){
+  const saved = localStorage.getItem('sc_session');
+  if (saved) subscribe(saved);
+  else render();
+})();
 </script>
 </body>
 </html>
