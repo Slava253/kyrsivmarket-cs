@@ -234,7 +234,8 @@ function render(){
             <span class="badge sc">Ожидает сортировки</span>
           </div>
           <div style="font-size:14px;margin-bottom:6px">Клиент: ${esc(o.phone)}</div>
-          <div class="muted small" style="margin-bottom:10px">Товаров: ${o.total ? '—' : '—'}</div>
+          <div class="muted small" style="margin-bottom:4px">Назначение: <b style="color:var(--blue)">${o.deliveryType === 'pvz' ? esc(o.pvzName) : 'Курьер'}</b></div>
+          <div class="muted small" style="margin-bottom:10px">${o.deliveryType === 'pvz' ? esc(o.pvzCity) + ' · ' + esc(o.pvzAddress) : ''}</div>
           <button class="btn blue" data-startsort="${id}">Начать сортировку</button>
         </div>
       `).join('') : '<div class="empty">Нет заказов для сортировки</div>'}
@@ -247,14 +248,12 @@ function openSortModal(orderId) {
   const o = state.orders[orderId];
   if (!o) return;
   
-  // Запрашиваем полный заказ из users
   db.ref('users/'+o.phone+'/orders/'+orderId).once('value').then(snap => {
     if (!snap.exists()) { toast('Заказ не найден', 'err'); return; }
     const fullOrder = snap.val();
     state.activeOrderId = orderId;
     state.activeOrder = { ...o, ...fullOrder };
     
-    // Инициализируем сканирование товаров
     state.sortingBoxCode = '';
     state.sortingPvzId = '';
     const units = Array.isArray(state.activeOrder.units) ? state.activeOrder.units : [];
@@ -296,17 +295,23 @@ function renderSortModal() {
   document.getElementById('sortBody').innerHTML = `
     <div class="modal-head"><b>Сортировка заказа</b><button class="close-btn" id="btnSortClose">✕</button></div>
     
+    <div id="sortCameraWrap" style="display:none; margin-bottom:10px;">
+      <div id="sortQrReader" style="width:100%; border-radius:12px; overflow:hidden; background:#000; min-height:200px;"></div>
+      <button class="btn err small" id="btnSortStopCam" style="width:100%; margin-top:8px;">Остановить камеру</button>
+    </div>
+    
     <div class="muted small" style="margin-bottom:6px">1. Отсканируйте QR коробки (box…)</div>
     <input id="sortBoxInput" class="input" placeholder="box000000000" value="${esc(state.sortingBoxCode)}"/>
+    <button class="btn blue" id="btnSortBoxCam" style="margin-bottom:14px">📷 Сканировать коробку камерой</button>
     
-    <div class="muted small" style="margin-bottom:6px;margin-top:14px">2. Выберите ПВЗ назначения</div>
-    <select id="sortPvzSelect" class="input">
+    <div class="muted small" style="margin-bottom:6px">2. Выберите ПВЗ назначения (если нужно изменить)</div>
+    <select id="sortPvzSelect" class="input" style="margin-bottom:14px">
       <option value="">— Выберите ПВЗ —</option>
       ${pvzOptions}
     </select>
     
-    <div class="muted small" style="margin-bottom:6px;margin-top:14px">3. Отсканируйте товары (${unitKeys.length} шт.)</div>
-    <button class="btn small ghost" id="btnScanSortProducts" style="margin-bottom:10px">📷 Сканировать товары камерой</button>
+    <div class="muted small" style="margin-bottom:6px">3. Отсканируйте товары (${unitKeys.length} шт.)</div>
+    <button class="btn blue" id="btnSortProductCam" style="margin-bottom:10px">📷 Сканировать товары камерой</button>
     <div style="max-height:200px;overflow-y:auto;margin-bottom:14px;">
       ${unitsHtml}
     </div>
@@ -315,6 +320,7 @@ function renderSortModal() {
   `;
   
   document.getElementById('btnSortClose').onclick = () => {
+    stopSortCamera();
     state.activeOrder = null;
     state.activeOrderId = null;
     closeModal('sortModal');
@@ -330,9 +336,9 @@ function renderSortModal() {
     renderSortModal();
   };
   
-  document.getElementById('btnScanSortProducts').onclick = () => {
-    openScanner('sort_products');
-  };
+  document.getElementById('btnSortBoxCam').onclick = () => openSortCamera('box');
+  document.getElementById('btnSortProductCam').onclick = () => openSortCamera('product');
+  document.getElementById('btnSortStopCam').onclick = () => stopSortCamera();
   
   document.getElementById('btnFinishSort').onclick = async () => {
     const btn = document.getElementById('btnFinishSort');
@@ -343,25 +349,27 @@ function renderSortModal() {
       if (!pvz) throw new Error('ПВЗ не найден');
       
       const updates = {};
-      const boxCode = state.sortingBoxCode;
+      const oldBoxCode = state.activeOrder.boxCode;
+      const newBoxCode = state.sortingBoxCode;
       
-      // Обновляем orderIndex
+      if (oldBoxCode && oldBoxCode !== newBoxCode) {
+         updates['boxIndex/'+oldBoxCode] = null; 
+      }
+      
       updates['orderIndex/'+state.activeOrderId+'/status'] = 'transit';
-      updates['orderIndex/'+state.activeOrderId+'/boxCode'] = boxCode;
+      updates['orderIndex/'+state.activeOrderId+'/boxCode'] = newBoxCode;
       updates['orderIndex/'+state.activeOrderId+'/pvzId'] = state.sortingPvzId;
       updates['orderIndex/'+state.activeOrderId+'/pvzName'] = pvz.name;
       updates['orderIndex/'+state.activeOrderId+'/pvzCity'] = getPvzCity(pvz);
       
-      // Обновляем в users
       updates['users/'+o.phone+'/orders/'+state.activeOrderId+'/status'] = 'transit';
-      updates['users/'+o.phone+'/orders/'+state.activeOrderId+'/boxCode'] = boxCode;
+      updates['users/'+o.phone+'/orders/'+state.activeOrderId+'/boxCode'] = newBoxCode;
       updates['users/'+o.phone+'/orders/'+state.activeOrderId+'/pvzId'] = state.sortingPvzId;
       updates['users/'+o.phone+'/orders/'+state.activeOrderId+'/pvzName'] = pvz.name;
       updates['users/'+o.phone+'/orders/'+state.activeOrderId+'/pvzAddress'] = pvz.address;
       updates['users/'+o.phone+'/orders/'+state.activeOrderId+'/pvzCity'] = getPvzCity(pvz);
       
-      // Привязываем QR коробки к индексу
-      updates['boxIndex/'+boxCode] = { orderId: state.activeOrderId, phone: o.phone, pvzId: state.sortingPvzId };
+      updates['boxIndex/'+newBoxCode] = { orderId: state.activeOrderId, phone: o.phone, pvzId: state.sortingPvzId };
       
       await db.ref().update(updates);
       
@@ -379,46 +387,43 @@ function renderSortModal() {
   openModal('sortModal');
 }
 
-// Глобальный сканер для товаров
-let globalScanBuffer = '';
-let globalScanLastTime = 0;
-const SCAN_TIMEOUT_MS = 120;
-const SCAN_MIN_LEN = 4;
+// Логика камеры внутри модалки СЦ
+let sortScanner = null, sortCamMode = '';
 
-document.addEventListener('keydown', (e) => {
-  const ae = document.activeElement;
-  if (ae && ['INPUT','TEXTAREA','SELECT'].includes(ae.tagName)) return;
+async function openSortCamera(mode) {
+  sortCamMode = mode;
+  document.getElementById('sortCameraWrap').style.display = 'block';
+  if (!sortScanner) sortScanner = new Html5Qrcode('sortQrReader');
   
-  if (!state.activeOrder) return; // сканируем только в модалке сортировки
-  
-  const now = Date.now();
-  if (now - globalScanLastTime > SCAN_TIMEOUT_MS) globalScanBuffer = '';
-  globalScanLastTime = now;
-
-  if (e.key === 'Enter' || e.keyCode === 13){
-    const buf = globalScanBuffer.trim().toLowerCase();
-    globalScanBuffer = '';
-    if (buf.length >= SCAN_MIN_LEN){ e.preventDefault(); e.stopPropagation(); handleProductScan(buf); }
-    return;
-  }
-  if (e.key.length === 1 && !e.ctrlKey && !e.altKey && !e.metaKey){
-    globalScanBuffer += e.key;
-  }
-});
-
-function handleProductScan(qr) {
-  const q = String(qr||'').trim().toLowerCase();
-  if (!(q in state.expected)) { toast('Этот товар не из заказа', 'err'); return; }
-  if (state.scanned[q] >= state.expected[q]) { toast('Уже отсканировано', 'err'); return; }
-  state.scanned[q]++;
-  toast(`✓ ${q} (${state.scanned[q]}/${state.expected[q]})`, 'ok');
-  renderSortModal();
+  try {
+    await sortScanner.start({ facingMode: "environment" }, { fps: 10, qrbox: { width: 250, height: 250 } },
+      (text) => {
+        if (sortCamMode === 'box') {
+          state.sortingBoxCode = text.trim().toLowerCase();
+          stopSortCamera();
+          renderSortModal();
+        } else if (sortCamMode === 'product') {
+          const q = String(text||'').trim().toLowerCase();
+          if (q in state.expected && state.scanned[q] < state.expected[q]) {
+            state.scanned[q]++;
+            toast(`✓ ${q} (${state.scanned[q]}/${state.expected[q]})`, 'ok');
+            renderSortModal(); // Перерисовываем, чтобы обновить счетчики
+          } else if (!(q in state.expected)) {
+            toast('Товар не из заказа', 'err');
+          }
+        }
+      }, () => {});
+  } catch(e) { toast('Камера недоступна', 'err'); }
 }
 
-// Модалки сканеров
-let loginScanner = null, productScanner = null;
-let scanMode = '';
+function stopSortCamera() {
+  if (sortScanner) { try { sortScanner.stop(); } catch(e){} }
+  const wrap = document.getElementById('sortCameraWrap');
+  if (wrap) wrap.style.display = 'none';
+}
 
+// Модалки сканеров (вход)
+let loginScanner = null;
 async function openLoginScanner() {
   openModal('scanLoginModal');
   if (!loginScanner) loginScanner = new Html5Qrcode('qrLoginReader');
@@ -433,23 +438,6 @@ async function openLoginScanner() {
   } catch(e) { toast('Камера недоступна', 'err'); }
 }
 
-async function openScanner(mode) {
-  scanMode = mode;
-  document.getElementById('scanTitle').textContent = 'Сканировать товар';
-  document.getElementById('scanInput').value = '';
-  openModal('scanModal');
-  if (!productScanner) productScanner = new Html5Qrcode('qrReader');
-  
-  try {
-    await productScanner.start({ facingMode: "environment" }, { fps: 10, qrbox: { width: 250, height: 250 } },
-      (text) => {
-        productScanner.stop();
-        closeModal('scanModal');
-        handleProductScan(text);
-      }, () => {});
-  } catch(e) { toast('Камера недоступна', 'err'); }
-}
-
 document.getElementById('btnScanLoginClose').onclick = () => {
   if (loginScanner) loginScanner.stop();
   closeModal('scanLoginModal');
@@ -460,18 +448,6 @@ document.getElementById('btnLoginQrGo').onclick = () => {
   closeModal('scanLoginModal');
   document.getElementById('loginQrInputManual').value = document.getElementById('loginQrInput').value;
   document.getElementById('btnLoginManual').click();
-};
-
-document.getElementById('btnScanClose').onclick = () => {
-  if (productScanner) productScanner.stop();
-  closeModal('scanModal');
-};
-
-document.getElementById('btnScanManualGo').onclick = () => {
-  const v = document.getElementById('scanInput').value;
-  if (productScanner) productScanner.stop();
-  closeModal('scanModal');
-  handleProductScan(v);
 };
 
 document.addEventListener('click', (e) => {
