@@ -4,12 +4,11 @@
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no"/>
 <meta name="theme-color" content="#0b1020"/>
-<meta name="apple-mobile-web-app-capable" content="yes"/>
 <title>Курсив Маркет — СЦ</title>
 <style>
 :root{--bg:#0b1020;--card:#141b33;--card2:#1b2444;--text:#e8ecff;--muted:#8b95c2;
   --accent:#5b7cff;--accent2:#7c5bff;--ok:#25d18a;--err:#ff5b6e;--warn:#ffc107;
-  --border:#26305a}
+  --blue:#5b9cff;--border:#26305a}
 *{box-sizing:border-box}
 body{margin:0;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
   background:radial-gradient(1200px 800px at 20% -10%, #1a2350, #0b1020 60%);
@@ -27,66 +26,54 @@ h3{font-size:15px;color:var(--muted);font-weight:600;margin:0 0 10px}
   background:#0f1530;color:var(--text);font-size:15px;margin-bottom:10px;font-family:inherit;outline:none}
 .input:focus{border-color:var(--accent)}
 .btn{width:100%;padding:13px;border-radius:12px;border:none;cursor:pointer;font-size:15px;font-weight:600;
-  background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;font-family:inherit;transition:transform .1s;margin-bottom:8px}
-.btn:active{transform:scale(.98)}
+  background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;font-family:inherit;margin-bottom:8px}
 .btn.ghost{background:transparent;border:1px solid var(--border);color:var(--muted)}
-.btn.small{width:auto;padding:8px 14px;font-size:13px;border-radius:10px;margin:0}
-.btn.ok{background:var(--ok)}
-.btn.warn{background:var(--warn);color:#000}
-.btn:disabled{opacity:.5;cursor:wait}
+.btn.ok{background:var(--ok)} .btn:disabled{opacity:.5}
 .login-wrap{display:flex;align-items:center;justify-content:center;min-height:100vh;padding:20px}
 .panel{width:100%;max-width:400px;background:var(--card);border:1px solid var(--border);border-radius:20px;padding:26px}
 .brand{text-align:center;margin-bottom:20px}
 .logo{width:56px;height:56px;border-radius:16px;display:inline-flex;align-items:center;justify-content:center;
   font-size:28px;font-weight:800;background:linear-gradient(135deg,var(--accent),var(--accent2));margin-bottom:10px}
 .err{color:var(--err);font-size:13px;min-height:18px;margin-bottom:8px}
-.empty{padding:40px 20px;text-align:center;color:var(--muted)}
-.badge{padding:3px 10px;border-radius:999px;font-size:11px;font-weight:600;white-space:nowrap}
+.empty{padding:30px;text-align:center;color:var(--muted)}
+.badge{padding:3px 10px;border-radius:999px;font-size:11px;font-weight:600}
 .badge.sc{background:rgba(255,193,7,.15);color:var(--warn)}
-.badge.transit{background:rgba(91,156,255,.15);color:var(--accent)}
+.badge.transit{background:rgba(91,156,255,.15);color:var(--blue)}
 .modal{position:fixed;inset:0;background:rgba(0,0,0,.8);backdrop-filter:blur(6px);z-index:1000;
   display:none;align-items:center;justify-content:center;padding:20px}
 .modal.show{display:flex}
 .modal-body{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:22px;
   width:100%;max-width:460px;max-height:92vh;overflow-y:auto}
-.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
 .close-btn{background:transparent;border:1px solid var(--border);color:var(--muted);width:32px;height:32px;
   border-radius:10px;cursor:pointer;font-size:16px;display:flex;align-items:center;justify-content:center}
 #qrReader{width:100%;min-height:240px;border-radius:14px;overflow:hidden;background:#0a1024;border:1px solid var(--border)}
 #qrReader video{width:100%!important;height:auto!important}
-.order-card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:16px;margin-bottom:12px}
-.item-row{display:flex;align-items:center;gap:10px;padding:8px;border-radius:10px;margin-bottom:6px;background:var(--card2);font-size:13px}
-.item-row.scanned{border:1px solid var(--ok);background:rgba(37,209,138,.1)}
 .toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);padding:12px 20px;border-radius:12px;
-  background:var(--card2);border:1px solid var(--border);font-size:14px;z-index:9999;animation:up .2s;max-width:90vw}
+  background:var(--card2);border:1px solid var(--border);font-size:14px;z-index:9999;max-width:90vw}
 .toast.ok{border-color:var(--ok)} .toast.err{border-color:var(--err)}
-@keyframes up{from{opacity:0;transform:translate(-50%,10px)}to{opacity:1;transform:translate(-50%,0)}}
+.scan-btn{display:flex;align-items:center;justify-content:center;gap:8px;padding:14px;border-radius:12px;
+  background:var(--card2);border:1px dashed var(--border);color:var(--text);cursor:pointer;
+  font-family:inherit;font-size:14px;margin-bottom:10px;width:100%}
 </style>
 </head>
 <body>
 <div class="wrap" id="root"></div>
 
 <div id="scanModal" class="modal"><div class="modal-body">
-  <div class="modal-head"><b id="scanTitle">Сканирование</b><button class="close-btn" id="btnScanClose">✕</button></div>
-  <div id="qrReader"></div>
-  <p class="muted small" style="text-align:center;margin:12px 0 8px">или введите код вручную / 2D-сканером</p>
-  <input id="scanInput" class="input" placeholder="Код..." autocomplete="off"/>
-  <button class="btn" id="btnScanManual">Подтвердить</button>
-  <button class="btn ghost" id="btnScanStop" style="margin-top:8px">Остановить камеру</button>
-</div></div>
-
-<div id="scQrModal" class="modal"><div class="modal-body">
-  <div class="modal-head"><b>Вход для СЦ</b><button class="close-btn" data-close="scQrModal">✕</button></div>
-  <p class="muted small" style="text-align:center;margin:0 0 8px">Покажите QR администратору для входа</p>
-  <div class="big-qr" style="background:#fff;padding:14px;border-radius:16px;display:flex;justify-content:center;margin:10px 0">
-    <canvas id="scQrCanvas"></canvas>
+  <div class="modal-head">
+    <b id="scanTitle">Сканирование</b>
+    <button class="close-btn" id="btnScanClose">✕</button>
   </div>
-  <div class="code-box" id="scQrCode" style="font-size:22px;font-weight:800;letter-spacing:4px;text-align:center;color:#a5b8ff;font-family:monospace;padding:14px;background:#0a1024;border-radius:14px;border:1px dashed var(--border)">sc:000000</div>
+  <div id="qrReader"></div>
+  <p class="muted small" style="text-align:center;margin:12px 0 6px">или введите код / 2D-сканером</p>
+  <input id="scanInput" class="input" placeholder="Код..." autocomplete="off"/>
+  <button class="btn" id="btnScanConfirm">Подтвердить</button>
+  <button class="btn ghost" id="btnScanStop">Остановить камеру</button>
 </div></div>
 
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/qrious/4.0.2/qrious.min.js"></script>
 <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
 <script>
 const firebaseConfig = {
@@ -102,257 +89,277 @@ firebase.initializeApp(firebaseConfig);
 const db = firebase.database();
 db.goOnline();
 
+const fmt = n => new Intl.NumberFormat('ru-RU').format(Number(n)||0) + ' ₽';
 const esc = s => String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const now = () => Date.now();
-function toast(m,t){const d=document.createElement('div');d.className='toast '+(t||'');d.textContent=m;document.body.appendChild(d);setTimeout(()=>d.remove(),2800);}
-function openModal(id){document.getElementById(id).classList.add('show');}
-function closeModal(id){document.getElementById(id).classList.remove('show');}
+
+function toast(msg, type){
+  const t = document.createElement('div');
+  t.className = 'toast ' + (type||'');
+  t.textContent = msg;
+  document.body.appendChild(t);
+  setTimeout(()=>t.remove(), 2800);
+}
+
+const state = {
+  scId: null,
+  sc: null,
+  order: null,
+  scannedProducts: [],
+};
 
 /* ====== SCANNER ====== */
-const Scanner = {
-  handler:null, buffer:'', lastKeyTime:0, qr:null, active:false, scanning:false,
-  init(){
-    document.addEventListener('keydown', e => {
-      if (e.target.matches('input, textarea')) return;
-      const t = Date.now();
-      if (t - this.lastKeyTime > 80) this.buffer = '';
-      this.lastKeyTime = t;
-      if (e.key === 'Enter' && this.buffer.length >= 4){
-        e.preventDefault();
-        const c = this.buffer; this.buffer = '';
-        this.process(c);
-      } else if (e.key.length === 1) this.buffer += e.key;
-    });
-  },
-  process(code){ if (!this.scanning) return; this.scanning = false; if (this.handler) this.handler(String(code).trim()); },
-  onScan(fn){ this.handler = fn; this.scanning = true; this.buffer = ''; },
-  async startCamera(elId, title){
-    document.getElementById('scanTitle').textContent = title || 'Сканирование';
-    document.getElementById('scanInput').value = '';
-    this.scanning = true;
-    openModal('scanModal');
-    if (this.active) return;
-    this.active = true;
-    try {
-      this.qr = new Html5Qrcode(elId);
-      await this.qr.start({ facingMode:'environment' }, { fps:10, qrbox:{width:240,height:240} },
-        text => { if (this.scanning){ this.scanning = false; this.stopCamera(); if (this.handler) this.handler(String(text).trim()); } },
-        () => {});
-    } catch(e){ this.active = false; toast('Камера недоступна: '+(e.message||e),'err'); }
-  },
-  async stopCamera(){
-    if (!this.active) return; this.active = false;
-    try { await this.qr.stop(); } catch(e){}
-    try { this.qr.clear(); } catch(e){}
-    this.qr = null;
-  },
-  stopAll(){ this.scanning = false; this.stopCamera(); closeModal('scanModal'); }
-};
-Scanner.init();
+let scanner = null, scanCb = null, scanTimeout = null;
 
-/* ====== STATE ====== */
-const state = { scId:null, scName:null, orders:{}, scan:null, tab:'pack' };
-let unsubOrders = null;
-
-function subscribe(scId){
-  state.scId = scId;
-  if (unsubOrders) try{unsubOrders();}catch(e){}
-  const ref = db.ref('orderIndex');
-  const cb = snap => {
-    const all = snap.val() || {};
-    const filtered = {};
-    for (const [id, o] of Object.entries(all)){
-      if (o.status === 'sc_pending' || o.status === 'transit') filtered[id] = o;
-    }
-    state.orders = filtered;
-    renderSoon();
-  };
-  ref.on('value', cb);
-  unsubOrders = () => ref.off('value', cb);
+function openScanner(title, cb) {
+  scanCb = cb;
+  document.getElementById('scanTitle').textContent = title;
+  document.getElementById('scanInput').value = '';
+  document.getElementById('scanModal').classList.add('show');
+  setTimeout(() => document.getElementById('scanInput').focus(), 50);
+  startCamera();
 }
 
-let renderPending = false;
-function renderSoon(){ if (renderPending) return; renderPending = true; requestAnimationFrame(()=>{ renderPending=false; render(); }); }
+function startCamera() {
+  const readerEl = document.getElementById('qrReader');
+  readerEl.innerHTML = '';
+  try {
+    scanner = new Html5Qrcode("qrReader");
+    scanner.start(
+      { facingMode: "environment" },
+      { fps: 10, qrbox: { width: 250, height: 250 } },
+      (text) => onScanSuccess(text),
+      () => {}
+    ).catch(e => console.warn(e));
+    scanTimeout = setTimeout(() => {
+      if (scanner && scanCb) toast('QR не распознан за 2 сек', 'err');
+    }, 2000);
+  } catch(e) {}
+}
 
-function renderLogin(){
+function stopCamera() {
+  if (scanTimeout) { clearTimeout(scanTimeout); scanTimeout = null; }
+  if (scanner) {
+    try { scanner.stop().then(() => scanner.clear()).catch(()=>{}); } catch(e) {}
+    scanner = null;
+  }
+}
+
+function onScanSuccess(text) {
+  if (!scanCb) return;
+  stopCamera();
+  document.getElementById('scanModal').classList.remove('show');
+  const cb = scanCb;
+  scanCb = null;
+  cb(text.trim());
+}
+
+function closeScanner() {
+  stopCamera();
+  scanCb = null;
+  document.getElementById('scanModal').classList.remove('show');
+}
+
+document.getElementById('btnScanClose').onclick = closeScanner;
+document.getElementById('btnScanStop').onclick = closeScanner;
+document.getElementById('btnScanConfirm').onclick = () => {
+  const v = document.getElementById('scanInput').value.trim();
+  if (v) onScanSuccess(v);
+};
+document.getElementById('scanInput').addEventListener('keydown', e => {
+  if (e.key === 'Enter') {
+    const v = e.target.value.trim();
+    if (v) onScanSuccess(v);
+  }
+});
+
+/* ====== LOGIN ====== */
+function renderLogin() {
   document.getElementById('root').innerHTML = `
     <div class="login-wrap"><div class="panel">
-      <div class="brand"><div class="logo">С</div><h1>Курсив СЦ</h1></div>
-      <h2>Вход для Сортировочного Центра</h2>
-      <p class="muted small">Отсканируйте QR для входа (его показывает администратор) или введите ID</p>
-      <input id="scIdInput" class="input" placeholder="ID сортировочного центра (sc...)" autocomplete="off"/>
+      <div class="brand"><div class="logo">С</div><h1>Курсив Маркет</h1><p class="muted">Сортировочный центр</p></div>
+      <h2>Вход</h2>
+      <button class="btn" id="btnScanLogin" style="margin-bottom:12px">📷 Сканировать QR СЦ</button>
+      <p class="muted small" style="text-align:center;margin:0 0 8px">или введите код</p>
+      <input id="scCodeInput" class="input" placeholder="sc:xxxxx" autocomplete="off"/>
       <div class="err" id="err"></div>
       <button class="btn" id="btnLogin">Войти</button>
-      <button class="btn ghost" id="btnShowQr" style="margin-top:8px">Показать мой QR для админа</button>
-    </div></div>`;
-  document.getElementById('btnLogin').onclick = async () => {
-    const id = document.getElementById('scIdInput').value.trim().toLowerCase();
-    if (!id) return;
-    const snap = await db.ref('sortingCenters/'+id).once('value');
-    if (!snap.exists()){ document.getElementById('err').textContent = 'СЦ не найден'; return; }
-    localStorage.setItem('sc_id', id);
-    state.scName = snap.val().name;
-    subscribe(id);
-    render();
+    </div></div>
+  `;
+  document.getElementById('btnScanLogin').onclick = () => {
+    openScanner('Сканирование QR СЦ', async (text) => {
+      await tryLogin(text);
+    });
   };
-  document.getElementById('btnShowQr').onclick = () => {
-    // Показать QR для входа: sc:{scId} — но scId неизвестен до логина, генерируем случайный
-    const tmpId = 'sc' + Math.random().toString(36).slice(2,8);
-    new QRious({ element: document.getElementById('scQrCanvas'), value: 'sc:'+tmpId, size:240, background:'#fff', foreground:'#0b1020', level:'M' });
-    document.getElementById('scQrCode').textContent = 'sc:'+tmpId;
-    openModal('scQrModal');
-  };
+  document.getElementById('btnLogin').onclick = () => tryLogin(document.getElementById('scCodeInput').value);
 }
 
-function render(){
-  if (!state.scId){ renderLogin(); return; }
-  const orders = Object.entries(state.orders).sort(([,a],[,b])=>a.ts-b.ts);
-  document.getElementById('root').innerHTML = `
+async function tryLogin(text) {
+  const errEl = document.getElementById('err');
+  errEl.textContent = '';
+  text = String(text||'').trim();
+  if (!text.startsWith('sc:')) { errEl.textContent = 'Ожидался код sc:…'; return; }
+  const scId = text.slice(3);
+  try {
+    const snap = await db.ref('sortingCenters/'+scId).once('value');
+    if (!snap.exists()) throw new Error('СЦ не найден');
+    state.scId = scId;
+    state.sc = snap.val();
+    localStorage.setItem('sc_id', scId);
+    render();
+  } catch(e) { errEl.textContent = e.message; }
+}
+
+function logout() {
+  localStorage.removeItem('sc_id');
+  state.scId = null; state.sc = null; state.order = null; state.scannedProducts = [];
+  renderLogin();
+}
+
+/* ====== RENDER ====== */
+function render() {
+  if (!state.scId) { renderLogin(); return; }
+  const root = document.getElementById('root');
+  let content = '';
+  if (!state.order) {
+    content = `
+      <h2>Упаковка заказа</h2>
+      <div class="card">
+        <p class="muted small" style="margin:0 0 10px">Отсканируйте код коробки (box…) или QR заказа</p>
+        <button class="scan-btn" id="btnScanBox">📷 Сканировать коробку</button>
+        <button class="btn ghost" id="btnLogout">Выйти</button>
+      </div>
+    `;
+  } else {
+    const o = state.order;
+    const allScanned = o.units.every(u => state.scannedProducts.includes(u.qr));
+    content = `
+      <h2>Упаковка заказа</h2>
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;margin-bottom:8px">
+          <b>Заказ ${esc(o.code6)}</b>
+          <span class="badge sc">${esc(o.status)}</span>
+        </div>
+        <div class="muted small">📦 Коробка: ${esc(o.boxCode)}</div>
+        <div class="muted small">🏙 ${esc(o.pvzCity||'')} · ${esc(o.pvzName||'')}</div>
+      </div>
+      <div class="card">
+        <h3>Товары (${state.scannedProducts.length}/${o.units.length})</h3>
+        ${o.units.map(u => {
+          const scanned = state.scannedProducts.includes(u.qr);
+          return `<div style="display:flex;align-items:center;gap:10px;padding:8px;margin-bottom:4px;border-radius:8px;background:${scanned?'rgba(37,209,138,.1)':'var(--card2)'}">
+            <span>${scanned?'✓':'○'}</span>
+            <span style="flex:1;font-size:13px">${esc(u.name)}</span>
+            <span class="muted small" style="font-family:monospace">${esc(u.qr)}</span>
+          </div>`;
+        }).join('')}
+      </div>
+      ${!allScanned ? `<button class="scan-btn" id="btnScanProduct">📷 Сканировать товар</button>` : ''}
+      <button class="btn ok" id="btnPackConfirm" ${!allScanned ? 'disabled' : ''}>
+        ${allScanned ? 'Упаковано, отправить' : 'Отсканируйте все товары'}
+      </button>
+      <button class="btn ghost" id="btnCancel">Отмена</button>
+    `;
+  }
+  root.innerHTML = `
     <div class="header">
-      <div class="logo-sm">Курсив <span>СЦ</span></div>
-      <button class="btn ghost small" id="btnLogout">Выйти</button>
+      <div class="logo-sm">Курсив <span>Маркет</span> · СЦ</div>
+      <div class="muted small">${esc(state.sc?.name || '')}</div>
     </div>
-    <div class="content">
-      <h2>Упаковка (${orders.length})</h2>
-      <p class="muted small" style="margin:0 0 12px">Отсканируйте код коробки (2D-сканер или камера), затем каждый товар</p>
-      <button class="btn ok" id="btnScanBox" style="margin-bottom:14px">📷 Сканировать коробку</button>
-      ${state.scan && state.scan.mode === 'pack' ? renderPackSession() : ''}
-      ${orders.map(([id,o]) => `
-        <div class="order-card">
-          <div style="display:flex;justify-content:space-between;margin-bottom:8px">
-            <b>Заказ #${id.slice(-6)}</b>
-            <span class="badge sc">${o.status === 'sc_pending' ? 'В СЦ' : 'В пути'}</span>
-          </div>
-          <div class="muted small">Коробка: <b style="font-family:monospace">${esc(o.boxCode||'—')}</b></div>
-          <div class="muted small">ПВЗ: ${esc(o.pvzName||'')}</div>
-        </div>`).join('')}
-    </div>`;
+    <div class="content">${content}</div>
+  `;
   bind();
 }
 
-function renderPackSession(){
-  const s = state.scan;
-  const order = state.orders[s.orderId];
-  if (!order) return '<div class="empty">Заказ не найден</div>';
-  const scanned = s.scannedUnits || [];
-  return `
-    <div class="card" style="border-color:var(--ok)">
-      <h3 style="color:var(--ok)">✓ Коробка в работе</h3>
-      <div class="muted small">Заказ #${s.orderId.slice(-6)} · ${esc(order.pvzName||'')}</div>
-      <h3 style="margin-top:14px">Товары (${scanned.length} / ${order.items ? order.items.reduce((a,i)=>a+i.qty,0) : '?'})</h3>
-      ${order.items ? order.items.map(it => {
-        const sc = scanned.filter(u => u.productId === it.id).length;
-        return `<div class="item-row ${sc >= it.qty ? 'scanned' : ''}">
-          <div style="flex:1">${esc(it.name)}</div>
-          <div class="muted">${sc} / ${it.qty}</div>
-        </div>`;
-      }).join('') : ''}
-      <button class="btn ok" id="btnPackConfirm" style="margin-top:14px">Упаковано — передать в доставку</button>
-      <button class="btn ghost" id="btnPackCancel" style="margin-top:8px">Отмена</button>
-    </div>`;
-}
-
-function bind(){
+/* ====== BIND ====== */
+function bind() {
   const $ = id => document.getElementById(id);
-  if ($('btnLogout')) $('btnLogout').onclick = () => {
-    if (unsubOrders) try{unsubOrders();}catch(e){}
-    unsubOrders = null;
-    localStorage.removeItem('sc_id');
-    state.scId = null; state.scName = null; state.orders = {}; state.scan = null;
-    render();
-  };
-  if ($('btnScanBox')) $('btnScanBox').onclick = startScanBox;
-  if ($('btnPackConfirm')) $('btnPackConfirm').onclick = confirmPack;
-  if ($('btnPackCancel')) $('btnPackCancel').onclick = () => { state.scan = null; render(); };
-}
+  if ($('btnLogout')) $('btnLogout').onclick = logout;
 
-function startScanBox(){
-  Scanner.onScan(async code => {
-    // boxCode или вручную box...
-    const clean = code.replace(/^box/i, '');
-    const o = Object.entries(state.orders).find(([,x]) => (x.boxCode === code) || (x.boxCode === 'box'+clean));
-    if (!o){ toast('Коробка не найдена', 'err'); Scanner.startCamera('qrReader', 'Сканируйте коробку'); return; }
-    const [id, order] = o;
-    if (order.status !== 'sc_pending'){ toast('Заказ уже упакован', 'err'); Scanner.startCamera('qrReader', 'Сканируйте коробку'); return; }
-    // Загружаем полный заказ для items
-    const fullSnap = await db.ref('users/'+order.phone+'/orders/'+id).once('value');
-    const full = fullSnap.val() || {};
-    state.scan = { mode:'pack', orderId:id, scannedUnits:[], items: full.items || [] };
-    render();
-    toast('Коробка подтверждена. Отсканируйте товары', 'ok');
-    Scanner.onScan(code2 => {
-      state.scan.scannedUnits.push({ qr: code2, productId: null });
-      render();
-      toast('Товар отсканирован', 'ok');
-      Scanner.startCamera('qrReader', 'Сканируйте товар');
+  if ($('btnScanBox')) $('btnScanBox').onclick = () => {
+    openScanner('Сканирование коробки', async (text) => {
+      try {
+        let orderId;
+        if (text.startsWith('box')) {
+          const s = await db.ref('boxIndex/'+text).once('value');
+          if (!s.exists()) throw new Error('Коробка не найдена');
+          orderId = s.val().orderId;
+        } else if (text.startsWith('mkt:')) orderId = text.slice(4);
+        else if (/^\d{6}$/.test(text)) {
+          const s = await db.ref('codeIndex/'+text).once('value');
+          if (!s.exists()) throw new Error('Код не найден');
+          orderId = s.val().orderId;
+        } else throw new Error('Неизвестный код');
+
+        const idxSnap = await db.ref('orderIndex/'+orderId).once('value');
+        if (!idxSnap.exists()) throw new Error('Заказ не найден');
+        const idx = idxSnap.val();
+        if (idx.status !== 'sc_pending') throw new Error('Заказ не в СЦ (статус: ' + idx.status + ')');
+        const orderSnap = await db.ref('users/'+idx.phone+'/orders/'+orderId).once('value');
+        const order = orderSnap.val();
+        state.order = { id: orderId, phone: idx.phone, ...order };
+        state.scannedProducts = [];
+        render();
+      } catch(e) { toast(e.message, 'err'); }
     });
-    Scanner.startCamera('qrReader', 'Сканируйте товар');
-  });
-  Scanner.startCamera('qrReader', 'Сканируйте коробку');
+  };
+
+  if ($('btnScanProduct')) $('btnScanProduct').onclick = () => {
+    openScanner('Сканирование товара', (text) => {
+      const o = state.order;
+      const unit = o.units.find(u => u.qr === text);
+      if (!unit) { toast('Товар не найден', 'err'); return; }
+      if (!state.scannedProducts.includes(text)) {
+        state.scannedProducts.push(text);
+        toast('Товар упакован', 'ok');
+      }
+      render();
+    });
+  };
+
+  if ($('btnPackConfirm')) $('btnPackConfirm').onclick = async () => {
+    const o = state.order;
+    try {
+      const updates = {};
+      updates['users/'+o.phone+'/orders/'+o.id+'/status'] = 'transit';
+      updates['orderIndex/'+o.id+'/status'] = 'transit';
+      await db.ref().update(updates);
+      toast('Заказ упакован и отправлен', 'ok');
+      state.order = null; state.scannedProducts = [];
+      render();
+    } catch(e) { toast(e.message, 'err'); }
+  };
+
+  if ($('btnCancel')) $('btnCancel').onclick = () => {
+    state.order = null; state.scannedProducts = []; render();
+  };
 }
-
-async function confirmPack(){
-  const s = state.scan;
-  if (!s) return;
-  const order = state.orders[s.orderId];
-  if (!order) return;
-  const totalQty = (s.items || []).reduce((a,i)=>a+i.qty, 0);
-  if (s.scannedUnits.length < totalQty){
-    if (!confirm('Не все товары отсканированы. Всё равно упаковать?')) return;
-  }
-  const updates = {};
-  updates['orderIndex/'+s.orderId+'/status'] = 'transit';
-  updates['orderIndex/'+s.orderId+'/packedAtSC'] = now();
-  if (order.phone){
-    updates['users/'+order.phone+'/orders/'+s.orderId+'/status'] = 'transit';
-    updates['users/'+order.phone+'/orders/'+s.orderId+'/packedAtSC'] = now();
-  }
-  await db.ref().update(updates);
-  state.scan = null;
-  toast('Упаковано и передано в доставку', 'ok');
-  render();
-}
-
-document.getElementById('btnScanManual').onclick = () => {
-  const v = document.getElementById('scanInput').value.trim();
-  if (!v) return;
-  document.getElementById('scanInput').value = '';
-  Scanner.process(v);
-};
-document.getElementById('scanInput').addEventListener('keydown', e => {
-  if (e.key === 'Enter') document.getElementById('btnScanManual').click();
-});
-document.getElementById('btnScanClose').onclick = () => {
-  Scanner.stopAll();
-  if (state.scan && state.scan.mode === 'pack') state.scan = null;
-  render();
-};
-document.getElementById('btnScanStop').onclick = () => { Scanner.stopCamera(); toast('Камера остановлена',''); };
-
-document.addEventListener('click', e => {
-  const cb = e.target.closest('[data-close]');
-  if (cb) closeModal(cb.dataset.close);
-});
 
 /* ====== BOOT ====== */
-(function boot(){
+(async function boot() {
   const saved = localStorage.getItem('sc_id');
-  if (saved){
-    db.ref('sortingCenters/'+saved).once('value').then(snap => {
-      if (snap.exists()){ state.scName = snap.val().name; subscribe(saved); render(); }
-      else render();
-    }).catch(() => render());
-  } else render();
+  if (saved) {
+    try {
+      const snap = await db.ref('sortingCenters/'+saved).once('value');
+      if (snap.exists()) {
+        state.scId = saved;
+        state.sc = snap.val();
+        render();
+        return;
+      }
+    } catch(e) {}
+    localStorage.removeItem('sc_id');
+  }
+  renderLogin();
 })();
 
-/* ====== PWA ====== */
+/* PWA */
 if ('serviceWorker' in navigator){
   navigator.serviceWorker.register('sc-sw.js').catch(()=>{});
 }
 const _manifest = {
-  name: 'Курсив СЦ', short_name: 'СЦ', start_url: './sc.html',
+  name: 'Курсив Маркет — СЦ', short_name: 'Курсив СЦ', start_url: './sc.html',
   display: 'standalone', background_color: '#0b1020', theme_color: '#0b1020',
-  icons: [{ src: 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect fill="#ffc107" width="100" height="100" rx="20"/><text x="50" y="68" text-anchor="middle" font-size="56" fill="#000" font-weight="700">С</text></svg>'), sizes: '512x512', type: 'image/svg+xml' }]
+  icons: [{ src: 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect fill="#ffc107" width="100" height="100" rx="20"/><text x="50" y="68" text-anchor="middle" font-size="50" fill="#000" font-weight="700">С</text></svg>'), sizes: '512x512', type: 'image/svg+xml' }]
 };
 const _link = document.createElement('link');
 _link.rel = 'manifest';
